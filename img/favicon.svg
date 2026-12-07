@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    rect { fill: #161614; }
+    text { fill: #faf9f6; font-family: Georgia, "Times New Roman", serif; font-size: 30px; font-weight: 500; letter-spacing: -1px; }
+    @media (prefers-color-scheme: dark) {
+      rect { fill: #eceae4; }
+      text { fill: #121211; }
+    }
+  </style>
+  <rect width="64" height="64" rx="12"/>
+  <text x="50%" y="53%" dominant-baseline="middle" text-anchor="middle">DC</text>
+</svg>

@@ -1,75 +1,252 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-	<!-- Global site tag (gtag.js) - Google Analytics -->
-	<script async src="https://www.googletagmanager.com/gtag/js?id=UA-49649141-1"></script>
-	<script>
-	  window.dataLayer = window.dataLayer || [];
-	  function gtag(){dataLayer.push(arguments);}
-	  gtag('js', new Date());
-
-	  gtag('config', 'UA-49649141-1');
-	</script>
-
-	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-	<meta name="description" content="I'm a software engineer in Seattle interested in computer graphics, audio processing, compiler optimization, and high performance computing.">
-	<script type="application/ld+json">
-	{
-		"@context" : "https://schema.org",
-		"@type" : "WebSite",
-		"name" : "Dillon Cower",
-		"url" : "https://dcower.com/"
-	}
-	</script>
-	<title>Dillon Cower</title>
-
-	<!--[if lt IE 9]>
-	<script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
-	<![endif]-->
-
-	<link rel="stylesheet" type="text/css" href="/css/portfolio.css">
-	<link href='http://fonts.googleapis.com/css?family=Raleway:400%7CRoboto:400,500,700' rel='stylesheet' type='text/css'>
-	<link href="//maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css" rel="stylesheet">
-	<script src="/js/jquery-1.10.2.min.js"></script>
-	<script src="/js/lightbox-2.6.min.js"></script>
-	<link href="/css/lightbox.css" rel="stylesheet" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dillon Cower — Software Engineer</title>
+  <meta name="description" content="Dillon Cower — Tech Lead / Manager near Seattle working on ML data infrastructure at Waymo, computer graphics, audio DSP, and compiler optimization.">
+  <link rel="canonical" href="https://dcower.com/">
+  <meta property="og:title" content="Dillon Cower — Software Engineer">
+  <meta property="og:description" content="Dillon Cower — Tech Lead / Manager near Seattle working on ML data infrastructure at Waymo, computer graphics, audio DSP, and compiler optimization.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dcower.com/">
+  <meta property="og:image" content="https://dcower.com/img/me.jpg">
+  <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <script>
+(function(){try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+  <link rel="stylesheet" href="/css/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Dillon Cower",
+  "url": "https://dcower.com/",
+  "jobTitle": "Tech Lead / Manager",
+  "worksFor": {
+    "@type": "Organization",
+    "name": "Waymo"
+  },
+  "sameAs": [
+    "https://github.com/dcower",
+    "https://www.linkedin.com/in/dcower",
+    "https://ratan.band",
+    "https://codegolf.stackexchange.com/users/3284/dillon-cower"
+  ]
+}
+  </script>
 </head>
 <body>
-	<div id="out">
-		<div id="page">
-			<header>
-				<a id="logo" href="/">Dillon Cower</a>
-				<div id="header-buttons">
-					<a href="https://ratan.band"><i class="fa fa-music" title="RATAN (my band)"></i></a>
-					<a href="https://github.com/dcower"><i class="fa fa-github" title="GitHub profile"></i></a>
-					<a href="http://codegolf.stackexchange.com/users/3284/dillon-cower"><i class="fa fa-stack-overflow" title="Stack Overflow profile"></i></a>
-					<!--<a href="http://projecteuler.net/progress=dcower"><img src="images/pe_32.png" /></a>-->
-					<a href="http://www.linkedin.com/in/dcower"><i class="fa fa-linkedin-square" title="LinkedIn profile"></i></a>
-				</div>
-			</header>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="/">Dillon Cower</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="/" class="active" aria-current="page">Home</a>
+          <a href="/experience/">Experience</a>
+          <a href="/projects/">Projects</a>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme" title="Toggle light/dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
 
-			<ul id="menu">
-				<li><a id="menu-current" href="/">Home</a></li>
-				<li><a href="/projects">Projects</a></li>
-			</ul>
+  <main>
+    <div class="container">
+      <section class="hero">
+        <div class="hero-body">
+          <h1>Hi, I&#x27;m Dillon.</h1>
+          <p class="hero-lead">I&#x27;m a Tech Lead / Manager at Waymo near Seattle, working on ML data infrastructure for autonomous vehicles.</p>
+          <p>Previously, I led AR/VR video calling and spatial media teams at Google (Pixel, YouTube, Daydream, Cardboard) and worked on C/C++ compiler optimizations at IBM.</p>
+          <p>Outside of work, I build graphics and audio tools, tinker with weird side projects, and make prog metal music.</p>
+          <div class="inline-links">
+            <a href="https://github.com/dcower" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <a href="https://www.linkedin.com/in/dcower" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <a href="https://ratan.band" target="_blank" rel="noopener noreferrer">Music</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <a href="https://codegolf.stackexchange.com/users/3284/dillon-cower" target="_blank" rel="noopener noreferrer">Code Golf</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <a href="mailto:dillon@dcower.com">Email</a>
+          </div>
+        </div>
+        <img class="hero-photo" src="/img/me.jpg" alt="Dillon Cower">
+      </section>
 
-			<div id="main">
-				<p style="text-align: justify">
-					<img src="/img/me.jpg" class="project-right-img" style="width: 30%; float:left; margin-left: 0px; margin-right: 20px; " alt="Dillon (me!)" />
-					Hi! My name is Dillon, and I'm a software engineer in Seattle.
+      <canvas id="signal-divider" class="signal-divider" aria-hidden="true"></canvas>
 
-					<BR/><BR/>I'm interested in <b>computer graphics</b>, <b>audio processing</b>, <b>compiler optimization</b>, and <b>high performance computing</b>.
+      <section class="section" aria-labelledby="selected-work">
+        <div class="section-header">
+          <h2 id="selected-work" class="section-title">Selected Work</h2>
+          <a class="section-more" href="/projects/">All projects →</a>
+        </div>
+        <div class="project-list plain">
+      <article class="project-row" data-categories="retro-games,graphics-audio,ml-systems">
+        <div class="project-media">
+          <button type="button" class="media-trigger" data-lightbox-src="/img/anach_3dgs.gif" data-lightbox-caption="Apple Vision Pro rendered with 3D Gaussian Splatting on SNES SuperFX" aria-label="Enlarge image for Anachronistic Computing">
+            <img src="/img/anach_3dgs.gif" alt="Apple Vision Pro rendered with 3D Gaussian Splatting on SNES SuperFX" loading="lazy">
+          </button>
+        </div>
+        <div class="project-content">
+          <div class="project-header">
+            <h3 class="project-title"><a href="https://dcower.com/anachronisms/" target="_blank" rel="noopener noreferrer">Anachronistic Computing</a></h3>
+            <div class="project-meta-wrap">
+              
+              <span class="project-meta">2026</span>
+            </div>
+          </div>
+          <p class="project-summary">Interactive browser exhibits running modern generative models, 3D Gaussian splatting, multi-CPU music synthesis, pixel diffusion, and on-chip code generation on 1993 Super Nintendo (SNES SuperFX) and 1998 Sega Dreamcast VMU emulators.</p>
+          <div class="project-footer">
+            <div class="project-links">
+              <a href="https://dcower.com/anachronisms/" target="_blank" rel="noopener noreferrer">Live Gallery</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <a href="https://github.com/dcower/anachronisms" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+          </div>
+        </div>
+      </article>
 
-					<BR/><BR/>Have a look at <a href="http://www.linkedin.com/in/dcower">my LinkedIn</a> to see what I'm working on today.
-					<span class="clear"></span>
-				</p>
-			</div>
+      <article class="project-row" data-categories="graphics-audio">
+        <div class="project-media">
+          <button type="button" class="media-trigger" data-lightbox-src="/img/mix_alchemist.png" data-lightbox-caption="Mix Alchemist interactive mastering console and spectral RTA walkthrough" aria-label="Enlarge image for Mix Alchemist — Auto Mixing">
+            <img src="/img/mix_alchemist.png" alt="Mix Alchemist interactive mastering console and spectral RTA walkthrough" loading="lazy">
+          </button>
+        </div>
+        <div class="project-content">
+          <div class="project-header">
+            <h3 class="project-title"><a href="https://dcower.com/mix-alchemist/" target="_blank" rel="noopener noreferrer">Mix Alchemist — Auto Mixing</a></h3>
+            <div class="project-meta-wrap">
+              
+              <span class="project-meta">2026</span>
+            </div>
+          </div>
+          <p class="project-summary">Automated mixing and mastering pipeline for my music project RATAN, pairing closed-loop multi-track REAPER stem mixing with iterative mastering and blind A/B evaluation. Includes an interactive web walkthrough for comparing mixes across iterations.</p>
+          <div class="project-footer">
+            <div class="project-links">
+              <a href="https://dcower.com/mix-alchemist/" target="_blank" rel="noopener noreferrer">Interactive Walkthrough</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <a href="https://github.com/dcower/mix-alchemist" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+          </div>
+        </div>
+      </article>
 
-			<footer>
-		 	   dillon@dcower.com
-			</footer>
-		</div>
-	</div>
+      <article class="project-row" data-categories="graphics-audio">
+        <div class="project-media">
+          <video src="/video/waymo_cinematic_short.mp4" autoplay loop muted playsinline preload="metadata" aria-label="Driving visualization of the Waymo Driver"></video>
+        </div>
+        <div class="project-content">
+          <div class="project-header">
+            <h3 class="project-title"><a href="https://www.youtube.com/watch?v=2CVInKMz9cA" target="_blank" rel="noopener noreferrer">External Driving Visualization</a></h3>
+            <div class="project-meta-wrap">
+              
+              <span class="project-meta">Waymo · 2021</span>
+            </div>
+          </div>
+          <p class="project-summary">Co-led engineering for a web-based visualization tool used to render driving scenes of the Waymo Driver for talks and public videos.</p>
+          <div class="project-footer">
+            <div class="project-links">
+              <a href="https://www.youtube.com/watch?v=2CVInKMz9cA" target="_blank" rel="noopener noreferrer">YouTube</a>
+            </div>
+          </div>
+        </div>
+      </article>
 
+      <article class="project-row" data-categories="graphics-audio">
+        <div class="project-media">
+          <button type="button" class="media-trigger" data-lightbox-src="/img/ratan_drain.jpg" data-lightbox-caption="RATAN — Drain album artwork" aria-label="Enlarge image for RATAN — Drain">
+            <img src="/img/ratan_drain.jpg" alt="RATAN — Drain album artwork" loading="lazy">
+          </button>
+        </div>
+        <div class="project-content">
+          <div class="project-header">
+            <h3 class="project-title"><a href="https://ratan.band/" target="_blank" rel="noopener noreferrer">RATAN — Drain</a></h3>
+            <div class="project-meta-wrap">
+              
+              <span class="project-meta">2020</span>
+            </div>
+          </div>
+          <p class="project-summary">An instrumental progressive metal album I wrote, recorded, and produced as my solo music project, RATAN.</p>
+          <div class="project-footer">
+            <div class="project-links">
+              <a href="https://ratan.band/" target="_blank" rel="noopener noreferrer">ratan.band</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <a href="https://www.youtube.com/watch?v=Lbp7uu98iFo" target="_blank" rel="noopener noreferrer">YouTube</a>
+            </div>
+          </div>
+        </div>
+      </article>
 
-</body></html>
+      <article class="project-row" data-categories="graphics-audio">
+        <div class="project-media">
+          <button type="button" class="media-trigger" data-youtube-id="_UPwNXIb_7o" data-youtube-title="mf-utils: Arturia MicroFreak Utilities" aria-label="Play video for mf-utils: Arturia MicroFreak Utilities">
+            <img src="/img/mf_utils.jpg" alt="Arturia MicroFreak custom wavetables demo (mf-utils)" loading="lazy">
+            <span class="play-badge" aria-hidden="true"><span>&#9654;</span></span>
+          </button>
+        </div>
+        <div class="project-content">
+          <div class="project-header">
+            <h3 class="project-title"><a href="https://github.com/dcower/mf-utils" target="_blank" rel="noopener noreferrer">mf-utils: Arturia MicroFreak Utilities</a></h3>
+            <div class="project-meta-wrap">
+              
+              <span class="project-meta">2019</span>
+            </div>
+          </div>
+          <p class="project-summary">Reverse-engineered the Arturia MicroFreak synthesizer firmware format (.mff) and built wavetabula, a Python CLI for extracting, editing, and replacing wavetables inside firmware images.</p>
+          <div class="project-footer">
+            <div class="project-links">
+              <a href="https://github.com/dcower/mf-utils" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <a href="https://www.youtube.com/watch?v=_UPwNXIb_7o" target="_blank" rel="noopener noreferrer">YouTube Demo</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-row" data-categories="ml-systems">
+        <div class="project-media bg-light">
+          <button type="button" class="media-trigger" data-lightbox-src="/img/frame_rate_upsampling.png" data-lightbox-caption="Google Duo frame rate upsampling on Pixel 4" aria-label="Enlarge image for Video Call Frame Rate Upsampling">
+            <img src="/img/frame_rate_upsampling.png" alt="Google Duo frame rate upsampling on Pixel 4" class="bright-image fit-contain" loading="lazy">
+          </button>
+        </div>
+        <div class="project-content">
+          <div class="project-header">
+            <h3 class="project-title"><a href="https://blog.google/products-and-platforms/devices/pixel/more-helpful-pixel-features/" target="_blank" rel="noopener noreferrer">Video Call Frame Rate Upsampling</a></h3>
+            <div class="project-meta-wrap">
+              
+              <span class="project-meta">Google · 2019</span>
+            </div>
+          </div>
+          <p class="project-summary">Invented and shipped a temporal frame-rate upsampler for Google Duo on Pixel 4. Uses MediaPipe 3D face tracking in C++/OpenGL to synthesize intermediate frames from low-FPS video, locking output to the display refresh rate. Patented (WO 2021/025717 A1).</p>
+          <div class="project-footer">
+            <div class="project-links">
+              <a href="https://blog.google/products-and-platforms/devices/pixel/more-helpful-pixel-features/" target="_blank" rel="noopener noreferrer">Pixel Feature Drop Blog</a>
+            </div>
+          </div>
+        </div>
+      </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><a href="mailto:dillon@dcower.com">dillon@dcower.com</a></span>
+      <span>© 2026 Dillon Cower</span>
+    </div>
+  </footer>
+  <dialog id="lightbox" class="lightbox" aria-label="Image preview">
+    <div class="lightbox-bar">
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+      <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close image preview">Close</button>
+    </div>
+    <img id="lightbox-img" class="lightbox-img" src="" alt="">
+  </dialog>
+  <script src="/js/site.js" defer></script>
+</body>
+</html>

@@ -1,334 +1,707 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-	<!-- Global site tag (gtag.js) - Google Analytics -->
-	<script async src="https://www.googletagmanager.com/gtag/js?id=UA-49649141-1"></script>
-	<script>
-	  window.dataLayer = window.dataLayer || [];
-	  function gtag(){dataLayer.push(arguments);}
-	  gtag('js', new Date());
-
-	  gtag('config', 'UA-49649141-1');
-	</script>
-
-	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-	<script type="application/ld+json">
-	{
-		"@context" : "https://schema.org",
-		"@type" : "WebSite",
-		"name" : "Dillon Cower",
-		"url" : "https://dcower.com/"
-	}
-	</script>
-	
-	<title>Projects - Dillon Cower</title>
-
-	<!--[if lt IE 9]>
-	<script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
-	<![endif]-->
-
-	<link rel="stylesheet" type="text/css" href="/css/portfolio.css">
-	<link href='http://fonts.googleapis.com/css?family=Raleway:400%7CRoboto:400,500,700' rel='stylesheet' type='text/css'>
-	<link href="//maxcdn.bootstrapcdn.com/font-awesome/4.2.0/css/font-awesome.min.css" rel="stylesheet">
-	<script src="/js/jquery-1.10.2.min.js"></script>
-	<script src="/js/lightbox-2.6.min.js"></script>
-	<link href="/css/lightbox.css" rel="stylesheet" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects — Dillon Cower</title>
+  <meta name="description" content="Projects by Dillon Cower in computer graphics, audio DSP, ML systems, and retro computing.">
+  <link rel="canonical" href="https://dcower.com/projects/">
+  <meta property="og:title" content="Projects — Dillon Cower">
+  <meta property="og:description" content="Projects by Dillon Cower in computer graphics, audio DSP, ML systems, and retro computing.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dcower.com/projects/">
+  <meta property="og:image" content="https://dcower.com/img/me.jpg">
+  <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <script>
+(function(){try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+  <link rel="stylesheet" href="/css/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Projects \u2014 Dillon Cower",
+  "url": "https://dcower.com/projects/",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Dillon Cower",
+    "url": "https://dcower.com/"
+  }
+}
+  </script>
 </head>
 <body>
-	<div id="out">
-		<div id="page">
-			<header>
-				<a id="logo" href="/">Dillon Cower</a>
-				<div id="header-buttons">
-					<a href="https://ratan.band"><i class="fa fa-music" title="RATAN (my band)"></i></a>
-					<a href="https://github.com/dcower"><i class="fa fa-github" title="GitHub profile"></i></a>
-					<a href="http://codegolf.stackexchange.com/users/3284/dillon-cower"><i class="fa fa-stack-overflow" title="Stack Overflow profile"></i></a>
-					<!--<a href="http://projecteuler.net/progress=dcower"><img src="images/pe_32.png" /></a>-->
-					<a href="http://www.linkedin.com/in/dcower"><i class="fa fa-linkedin-square" title="LinkedIn profile"></i></a>
-				</div>
-			</header>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="/">Dillon Cower</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="/">Home</a>
+          <a href="/experience/">Experience</a>
+          <a href="/projects/" class="active" aria-current="page">Projects</a>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme" title="Toggle light/dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
 
-			<ul id="menu">
-				<li><a href="/">Home</a></li>
-				<li><a id="menu-current" href="/projects">Projects</a></li>
-			</ul>
+  <main>
+    <div class="container">
+      <header class="page-header">
+        <h1>Projects</h1>
+        <p class="page-subtitle">Selected work across computer graphics, audio, ML systems, and side projects.</p>
+      </header>
 
-			<div id="main">
+      <div class="filter-bar" role="group" aria-label="Filter projects by category">
+        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All (29)</button>
+        <button type="button" class="filter-btn" data-filter="graphics-audio" aria-pressed="false">Graphics &amp; Audio</button>
+        <button type="button" class="filter-btn" data-filter="ml-systems" aria-pressed="false">ML &amp; Systems</button>
+        <button type="button" class="filter-btn" data-filter="retro-games" aria-pressed="false">Retro &amp; Games</button>
+      </div>
 
-				<div class="post-header" id="steersuite">
-					<span>
-						<span class="project-title">SteerSuite</span>
-						<span class="tech">C++, OpenGL, MAXScript</span>
-					</span>
-					<time datetime="2013-04">April 2013</time>
-				</div>
-				<p>
-					<a href="/img/steersuite.png" data-lightbox="projects" title="SteerSuite">
-						<img src="/img/steersuite_thumb.jpg" class="project-right-img" alt="SteerSuite" />
-					</a>
-					SteerSuite is an open source framework written in C++ for developing and evaluating 3D steering algorithms. I worked on SteerSuite for a research project, and I was later contracted to do some work on it.
+      <section class="project-list" data-filter-section aria-label="Recent and industry work">
+      <article class="project-row no-media" data-categories="retro-games,graphics-audio,ml-systems">
+        <div class="project-content">
+          <div class="project-header">
+            <h3 class="project-title"><a href="https://dcower.com/anachronisms/" target="_blank" rel="noopener noreferrer">Anachronistic Computing</a></h3>
+            <div class="project-meta-wrap">
+              <span class="meta-badge">vibecoded</span>
+              <span class="project-meta">2026</span>
+            </div>
+          </div>
+          <p class="project-summary">Interactive browser exhibits running modern generative models, 3D Gaussian splatting, multi-CPU music synthesis, pixel diffusion, and on-chip code generation on 1993 Super Nintendo (SNES SuperFX) and 1998 Sega Dreamcast VMU emulators.</p>
+          <div class="project-gallery">
+            <a class="gallery-tile" href="https://dcower.com/anachronisms/snes/gaussian-splats/" target="_blank" rel="noopener noreferrer"><img src="/img/anach_3dgs.gif" alt="SNES 3D Gaussian Splats" loading="lazy"><span class="gallery-tile-label">SNES 3D Gaussian Splats</span></a>
+            <a class="gallery-tile" href="https://dcower.com/anachronisms/snes/music-gen/v2/" target="_blank" rel="noopener noreferrer"><img src="/img/anach_music.gif" alt="SNES Infinite Symphony" loading="lazy"><span class="gallery-tile-label">SNES Infinite Symphony</span></a>
+            <a class="gallery-tile" href="https://dcower.com/anachronisms/snes/image-gen/diffusion/" target="_blank" rel="noopener noreferrer"><img src="/img/anach_diffusion.gif" alt="SNES Pixel Diffusion" loading="lazy"><span class="gallery-tile-label">SNES Pixel Diffusion</span></a>
+            <a class="gallery-tile" href="https://dcower.com/anachronisms/snes/code-gen/game-mixer/" target="_blank" rel="noopener noreferrer"><img src="/img/anach_codegen.gif" alt="SNES Code-Gen &amp; Mixer" loading="lazy"><span class="gallery-tile-label">SNES Code-Gen &amp; Mixer</span></a>
+            <a class="gallery-tile" href="https://dcower.com/anachronisms/vmu/smol-language-model/" target="_blank" rel="noopener noreferrer"><img src="/img/anach_vmu_lm.gif" alt="r/VMU (512B LM)" loading="lazy"><span class="gallery-tile-label">r/VMU (512B LM)</span></a>
+            <a class="gallery-tile" href="https://dcower.com/anachronisms/vmu/image-gen/" target="_blank" rel="noopener noreferrer"><img src="/img/anach_vmu_cats.gif" alt="CAT512 (VMU Cats)" loading="lazy"><span class="gallery-tile-label">CAT512 (VMU Cats)</span></a>
+            <a class="gallery-tile" href="https://dcower.com/anachronisms/vmu/code-gen/" target="_blank" rel="noopener noreferrer"><img src="/img/anach_vmu_code.gif" alt="VMU CODE (Shaders)" loading="lazy"><span class="gallery-tile-label">VMU CODE (Shaders)</span></a>
+            <a class="gallery-tile gallery-tile-more" href="https://dcower.com/anachronisms/" target="_blank" rel="noopener noreferrer">All exhibits ↗<span>dcower.com/anachronisms</span></a>
+          </div>
+          <div class="project-footer">
+            <div class="project-links">
+              <a href="https://github.com/dcower/anachronisms" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+          </div>
+        </div>
+      </article>
 
-					<BR/><BR/>As part of my consulting, I implemented stereoscopic support (for 3D displays or glasses) in SteerSuite's simulator application, redesigned sections of the software, and performed bug fixes in the simulator and example algorithms.
+      <article class="project-row" data-categories="graphics-audio">
+        <div class="project-media">
+          <button type="button" class="media-trigger" data-lightbox-src="/img/mix_alchemist.png" data-lightbox-caption="Mix Alchemist interactive mastering console and spectral RTA walkthrough" aria-label="Enlarge image for Mix Alchemist — Auto Mixing">
+            <img src="/img/mix_alchemist.png" alt="Mix Alchemist interactive mastering console and spectral RTA walkthrough" loading="lazy">
+          </button>
+        </div>
+        <div class="project-content">
+          <div class="project-header">
+            <h3 class="project-title"><a href="https://dcower.com/mix-alchemist/" target="_blank" rel="noopener noreferrer">Mix Alchemist — Auto Mixing</a></h3>
+            <div class="project-meta-wrap">
+              <span class="meta-badge">vibecoded</span>
+              <span class="project-meta">2026</span>
+            </div>
+          </div>
+          <p class="project-summary">Automated mixing and mastering pipeline for my music project RATAN, pairing closed-loop multi-track REAPER stem mixing with iterative mastering and blind A/B evaluation. Includes an interactive web walkthrough for comparing mixes across iterations.</p>
+          <div class="project-footer">
+            <div class="project-links">
+              <a href="https://dcower.com/mix-alchemist/" target="_blank" rel="noopener noreferrer">Interactive Walkthrough</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <a href="https://github.com/dcower/mix-alchemist" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+          </div>
+        </div>
+      </article>
 
-					<a href="/img/steersuiteposter.png" data-lightbox="projects" title="SteerSuite poster">
-						<img src="/img/steersuiteposter_thumb.jpg" class="project-right-img" style="margin-top: 10px" alt="SteerSuite poster" />
-					</a>
-					<BR/><BR/>For my research project, I extended a footstep-based navigation algorithm, implementing new types of footsteps and stochastic planning, which improved the success rate of the algorithm in handmade and randomly generated scenarios. I also reversed engineered 3ds Max's biped step format (.STP) and developed an exporter for it from SteerSuite to facilitate debugging and visualizing biped movement. A poster that I presented on the research can be seen on the right.
-					<br class="clear" />
-				</p>
+      <article class="project-row" data-categories="graphics-audio">
+        <div class="project-media">
+          <button type="button" class="media-trigger" data-lightbox-src="/img/sdf_gems.png" data-lightbox-caption="Volumetric Cherenkov transition SDF render from sdf-gems" aria-label="Enlarge image for SDF Gems">
+            <img src="/img/sdf_gems.png" alt="Volumetric Cherenkov transition SDF render from sdf-gems" loading="lazy">
+          </button>
+        </div>
+        <div class="project-content">
+          <div class="project-header">
+            <h3 class="project-title"><a href="https://github.com/dcower/sdf-gems" target="_blank" rel="noopener noreferrer">SDF Gems</a></h3>
+            <div class="project-meta-wrap">
+              <span class="meta-badge">vibecoded</span>
+              <span class="project-meta">2026</span>
+            </div>
+          </div>
+          <p class="project-summary">An AI-assisted mathematical discovery project producing a modular 2D and 3D Signed Distance Field library in GLSL—covering exact primitives, analytical gradients, operators, and ray-stepping bounds, each with derivations and GPU-verified renders.</p>
+          <div class="project-footer">
+            <div class="project-links">
+              <a href="https://github.com/dcower/sdf-gems" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+          </div>
+        </div>
+      </article>
 
-				<div class="post-header" id="iksolver">
-					<span>
-						<span class="project-title">Inverse Kinematics Solver</span>
-						<span class="tech">C++, Eigen, OpenGL, Leap Motion</span>
-					</span>
-					<time datetime="2013-03">March 2013</time>
-				</div>
-				<p>
-					<a href="/img/iksolver.png" data-lightbox="projects" title="Inverse Kinematics Solver">
-						<img src="/img/iksolver_thumb.jpg" class="project-right-img" alt="Inverse Kinematics Solver" />
-					</a>
-					As a project for my computer graphics simulation and animation class, I developed an inverse kinematics solver in C++ using the Eigen linear algebra library. The character in the program can follow (as if drawing on a chalkboard) a user-provided spline, or the user can control the character's hand placement in the world using the mouse or a Leap Motion device.
-					<br class="clear" />
-				</p>
+      <article class="project-row no-media" data-categories="ml-systems">
+        <div class="project-content">
+          <div class="project-header">
+            <h3 class="project-title">ML Data Infrastructure &amp; Efficiency Systems</h3>
+            <div class="project-meta-wrap">
+              
+              <span class="project-meta">Waymo · 2021 – Present</span>
+            </div>
+          </div>
+          <p class="project-summary">Architected ML data infrastructure at Waymo covering continuous data efficiency measurement to optimize labeling spend, extensible data validation and extraction pipelines, and large-scale model benchmarking used across perception teams.</p>
+        </div>
+      </article>
 
-				<div class="post-header" id="raytracer">
-					<span>
-						<span class="project-title">Ray Tracer</span>
-						<span class="tech">C++, OpenMP</span>
-					</span>
-					<time datetime="2012-11">November 2012</time>
-				</div>
-				<p>
-					<a href="/img/raytracer.png" data-lightbox="projects" title="Ray Tracer">
-						<img src="/img/raytracer_thumb.jpg" class="project-right-img" alt="Ray Tracer" />
-					</a>
-					I developed a 3D ray tracer that supports triangular models, area lighting, dielectric surfaces, and some stochastic methods. I also developed and created unit tests for a vector/matrix math library and ray-primitive intersection routines.
-					<br class="clear" />
-				</p>
+      <article class="project-row" data-categories="graphics-audio">
+        <div class="project-media">
+          <video src="/video/waymo_cinematic_short.mp4" autoplay loop muted playsinline preload="metadata" aria-label="Driving visualization of the Waymo Driver"></video>
+        </div>
+        <div class="project-content">
+          <div class="project-header">
+            <h3 class="project-title"><a href="https://www.youtube.com/watch?v=2CVInKMz9cA" target="_blank" rel="noopener noreferrer">External Driving Visualization</a></h3>
+            <div class="project-meta-wrap">
+              
+              <span class="project-meta">Waymo · 2021</span>
+            </div>
+          </div>
+          <p class="project-summary">Co-led engineering for a web-based visualization tool used to render driving scenes of the Waymo Driver for talks and public videos.</p>
+          <div class="project-footer">
+            <div class="project-links">
+              <a href="https://www.youtube.com/watch?v=2CVInKMz9cA" target="_blank" rel="noopener noreferrer">YouTube</a>
+            </div>
+          </div>
+        </div>
+      </article>
 
+      <article class="project-row" data-categories="graphics-audio">
+        <div class="project-media">
+          <button type="button" class="media-trigger" data-lightbox-src="/img/ratan_drain.jpg" data-lightbox-caption="RATAN — Drain album artwork" aria-label="Enlarge image for RATAN — Drain">
+            <img src="/img/ratan_drain.jpg" alt="RATAN — Drain album artwork" loading="lazy">
+          </button>
+        </div>
+        <div class="project-content">
+          <div class="project-header">
+            <h3 class="project-title"><a href="https://ratan.band/" target="_blank" rel="noopener noreferrer">RATAN — Drain</a></h3>
+            <div class="project-meta-wrap">
+              
+              <span class="project-meta">2020</span>
+            </div>
+          </div>
+          <p class="project-summary">An instrumental progressive metal album I wrote, recorded, and produced as my solo music project, RATAN.</p>
+          <div class="project-footer">
+            <div class="project-links">
+              <a href="https://ratan.band/" target="_blank" rel="noopener noreferrer">ratan.band</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <a href="https://www.youtube.com/watch?v=Lbp7uu98iFo" target="_blank" rel="noopener noreferrer">YouTube</a>
+            </div>
+          </div>
+        </div>
+      </article>
 
-				<div class="post-header" id="chameleon">
-					<span>
-						<span class="project-title">Chameleon</span>
-						<span class="tech">C++, OpenGL, MAXScript</span>
-					</span>
-					<time datetime="2012-10">October 2012</time>
-				</div>
-				<p>
-					<a href="/img/chameleon.jpg" data-lightbox="projects" title="Chameleon">
-						<img src="/img/chameleon_thumb.jpg" class="project-right-img" alt="Chameleon" />
-					</a>
-					I designed/modeled/animated/directed an animated short using C++ and OpenGL for a project in an introductory computer graphics class I took, and I created a simple model exporter in MAXScript for 3ds Max.<br/><br/><a href="https://www.youtube.com/watch?v=otzomCrcVrA">You can view it on YouTube here.</a>
-					<!-- insert videos of it here -->
-					<br class="clear" />
-				</p>
+      <article class="project-row" data-categories="graphics-audio">
+        <div class="project-media">
+          <button type="button" class="media-trigger" data-lightbox-src="/img/del2rpp_thumbnail.png" data-lightbox-caption="del2rpp Deluge to REAPER converter" aria-label="Enlarge image for del2rpp: Deluge to REAPER Converter">
+            <img src="/img/del2rpp_thumbnail.png" alt="del2rpp Deluge to REAPER converter" loading="lazy">
+          </button>
+        </div>
+        <div class="project-content">
+          <div class="project-header">
+            <h3 class="project-title"><a href="https://github.com/dcower/del2rpp" target="_blank" rel="noopener noreferrer">del2rpp: Deluge to REAPER Converter</a></h3>
+            <div class="project-meta-wrap">
+              
+              <span class="project-meta">2020</span>
+            </div>
+          </div>
+          <p class="project-summary">Open-source Python tool that converts Synthstrom Audible Deluge song files (.XML) into REAPER DAW projects (.RPP), preserving arrangement structure, kit MIDI notes, and audio clip paths. Used to produce my album, RATAN — Drain, and includes a Colab notebook for browser-based conversion.</p>
+          <div class="project-footer">
+            <div class="project-links">
+              <a href="https://github.com/dcower/del2rpp" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+          </div>
+        </div>
+      </article>
 
+      <article class="project-row no-media" data-categories="graphics-audio">
+        <div class="project-content">
+          <div class="project-header">
+            <h3 class="project-title"><a href="https://github.com/dcower/pydel" target="_blank" rel="noopener noreferrer">pydel: Deluge Song File Parser</a></h3>
+            <div class="project-meta-wrap">
+              
+              <span class="project-meta">2020</span>
+            </div>
+          </div>
+          <p class="project-summary">Low-level Python library for parsing the XML song format used by the Synthstrom Audible Deluge sequencer/synthesizer. Powers del2rpp.</p>
+          <div class="project-footer">
+            <div class="project-links">
+              <a href="https://github.com/dcower/pydel" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+          </div>
+        </div>
+      </article>
 
-				<div class="post-header" id="raymarcher">
-					<span>
-						<span class="project-title">Ray Marcher</span>
-						<span class="tech">C++, OpenGL, GLSL</span>
-					</span>
-					<time datetime="2012-08">August 2012</time>
-				</div>
-				<p>
-					<a href="/img/raymarcher.png" data-lightbox="projects" title="Ray Marcher">
-						<img src="/img/raymarcher_thumb.jpg" class="project-right-img" alt="Ray Marcher" />
-					</a>
-					I wrote a GLSL shader that implements a real-time ray marcher using distance fields, capable of rendering 3D implicit surfaces, with the driver application written in C++/OpenGL. The distance fields are encoded directly in the shader using constructive solid geometry (CSG) techniques.
-					<!-- insert videos of it here -->
-					<br class="clear" />
-				</p>
+      <article class="project-row" data-categories="ml-systems">
+        <div class="project-media bg-light">
+          <button type="button" class="media-trigger" data-lightbox-src="/img/frame_rate_upsampling.png" data-lightbox-caption="Google Duo frame rate upsampling on Pixel 4" aria-label="Enlarge image for Video Call Frame Rate Upsampling">
+            <img src="/img/frame_rate_upsampling.png" alt="Google Duo frame rate upsampling on Pixel 4" class="bright-image fit-contain" loading="lazy">
+          </button>
+        </div>
+        <div class="project-content">
+          <div class="project-header">
+            <h3 class="project-title"><a href="https://blog.google/products-and-platforms/devices/pixel/more-helpful-pixel-features/" target="_blank" rel="noopener noreferrer">Video Call Frame Rate Upsampling</a></h3>
+            <div class="project-meta-wrap">
+              
+              <span class="project-meta">Google · 2019</span>
+            </div>
+          </div>
+          <p class="project-summary">Invented and shipped a temporal frame-rate upsampler for Google Duo on Pixel 4. Uses MediaPipe 3D face tracking in C++/OpenGL to synthesize intermediate frames from low-FPS video, locking output to the display refresh rate. Patented (WO 2021/025717 A1).</p>
+          <div class="project-footer">
+            <div class="project-links">
+              <a href="https://blog.google/products-and-platforms/devices/pixel/more-helpful-pixel-features/" target="_blank" rel="noopener noreferrer">Pixel Feature Drop Blog</a>
+            </div>
+          </div>
+        </div>
+      </article>
 
+      <article class="project-row no-media" data-categories="graphics-audio">
+        <div class="project-content">
+          <div class="project-header">
+            <h3 class="project-title"><a href="https://www.youtube.com/watch?v=Gf2H5PZoPeA" target="_blank" rel="noopener noreferrer">Procedural Tool Album Art Shaders</a></h3>
+            <div class="project-meta-wrap">
+              
+              <span class="project-meta">2019</span>
+            </div>
+          </div>
+          <p class="project-summary">Procedurally generated 3D raymarched SDF reimaginings of Tool&#x27;s Undertow and Fear Inoculum album art, complete with procedural audio, written in GLSL on Shadertoy.</p>
+          <div class="project-gallery cols-2">
+            <a class="gallery-tile" href="https://www.shadertoy.com/view/3tjXR1" target="_blank" rel="noopener noreferrer"><img src="/img/shader_fear_inoculum.jpg" alt="Fear Inoculum (Shadertoy ↗)" loading="lazy"><span class="gallery-tile-label">Fear Inoculum (Shadertoy ↗)</span></a>
+            <a class="gallery-tile" href="https://www.shadertoy.com/view/wlXSRj" target="_blank" rel="noopener noreferrer"><img src="/img/shader_undertow.jpg" alt="Undertow (Shadertoy ↗)" loading="lazy"><span class="gallery-tile-label">Undertow (Shadertoy ↗)</span></a>
+          </div>
+          <div class="project-footer">
+            <div class="project-links">
+              <a href="https://www.youtube.com/watch?v=Gf2H5PZoPeA" target="_blank" rel="noopener noreferrer">Fear Inoculum (YouTube)</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <a href="https://www.youtube.com/watch?v=uERhSuFRKgw" target="_blank" rel="noopener noreferrer">Undertow (YouTube)</a>
+            </div>
+          </div>
+        </div>
+      </article>
 
-				<div class="post-header" id="catcamera">
-					<span>
-						<span class="project-title">Cat Camera</span>
-						<span class="tech">Java, Android, OpenCV</span>
-					</span>
-					<time datetime="2012-04">April 2012</time>
-				</div>
-				<p>
-					<a href="/img/lokiapp.jpg" data-lightbox="projects" title="Cat Camera">
-						<img src="/img/lokiapp_thumb.jpg" class="project-right-img" alt="Cat Camera" />
-					</a>
-					I created this app in a day to play with OpenCV support on Android. It takes a real time feed from the camera and then replaces human faces in view with cat faces.
-					<!-- insert videos of it here -->
-					<br class="clear" />
-				</p>
+      <article class="project-row" data-categories="graphics-audio">
+        <div class="project-media">
+          <button type="button" class="media-trigger" data-youtube-id="_UPwNXIb_7o" data-youtube-title="mf-utils: Arturia MicroFreak Utilities" aria-label="Play video for mf-utils: Arturia MicroFreak Utilities">
+            <img src="/img/mf_utils.jpg" alt="Arturia MicroFreak custom wavetables demo (mf-utils)" loading="lazy">
+            <span class="play-badge" aria-hidden="true"><span>&#9654;</span></span>
+          </button>
+        </div>
+        <div class="project-content">
+          <div class="project-header">
+            <h3 class="project-title"><a href="https://github.com/dcower/mf-utils" target="_blank" rel="noopener noreferrer">mf-utils: Arturia MicroFreak Utilities</a></h3>
+            <div class="project-meta-wrap">
+              
+              <span class="project-meta">2019</span>
+            </div>
+          </div>
+          <p class="project-summary">Reverse-engineered the Arturia MicroFreak synthesizer firmware format (.mff) and built wavetabula, a Python CLI for extracting, editing, and replacing wavetables inside firmware images.</p>
+          <div class="project-footer">
+            <div class="project-links">
+              <a href="https://github.com/dcower/mf-utils" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <a href="https://www.youtube.com/watch?v=_UPwNXIb_7o" target="_blank" rel="noopener noreferrer">YouTube Demo</a>
+            </div>
+          </div>
+        </div>
+      </article>
 
+      <article class="project-row no-media" data-categories="ml-systems">
+        <div class="project-content">
+          <div class="project-header">
+            <h3 class="project-title">Real-Time Speech-to-Facial Animation</h3>
+            <div class="project-meta-wrap">
+              
+              <span class="project-meta">Google · 2018</span>
+            </div>
+          </div>
+          <p class="project-summary">Research project generating real-time 3D facial animation directly from speech audio using WaveNet-inspired TensorFlow models. Built capture tools, training pipelines, and perceptual evaluation studies.</p>
+        </div>
+      </article>
 
-				<div class="post-header" id="centripetal">
-					<span>
-						<span class="project-title">Centripetal</span>
-						<span class="tech">Python, Kivy, git</span>
-					</span>
-					<time datetime="2012-02">February 2012</time>
-				</div>
-				<p>
-					<a href="/img/centripetal.jpg" data-lightbox="projects" title="Centripetal">
-						<img src="/img/centripetal_thumb.jpg" class="project-right-img" alt="Centripetal" />
-					</a>
-					I designed and developed an arcade-style game using the cross-platform Kivy UI framework in under 48 hours for the first Kivy Programming Contest, and it placed 4th. The game is essentially a circular version of the classic game Breakout. I also created music for the game and audio effects.
-					<!-- insert videos of it here -->
-					<br class="clear" />
-				</p>
+      <article class="project-row no-media" data-categories="graphics-audio">
+        <div class="project-content">
+          <div class="project-header">
+            <h3 class="project-title"><a href="https://developers.google.com/vr/discover/daydream" target="_blank" rel="noopener noreferrer">VR Video Playback SDK for Unity</a></h3>
+            <div class="project-meta-wrap">
+              
+              <span class="project-meta">Google · 2016 – 2017</span>
+            </div>
+          </div>
+          <p class="project-summary">Led a 3-engineer team to design and build a cross-platform C++/C# VR video playback SDK for Unity targeting Daydream/Android, macOS, and Windows.</p>
+          <div class="project-footer">
+            <div class="project-links">
+              <a href="https://developers.google.com/vr/discover/daydream" target="_blank" rel="noopener noreferrer">Google Daydream</a>
+            </div>
+          </div>
+        </div>
+      </article>
 
+      <article class="project-row" data-categories="graphics-audio">
+        <div class="project-media">
+          <button type="button" class="media-trigger" data-youtube-id="jrvEjtkpIPM" data-youtube-title="Spatial Audio &amp; Immersive Media Platform" aria-label="Play video for Spatial Audio &amp; Immersive Media Platform">
+            <img src="/img/spatial_audio.jpg" alt="Spatial Audio &amp; Immersive Media Platform demo" loading="lazy">
+            <span class="play-badge" aria-hidden="true"><span>&#9654;</span></span>
+          </button>
+        </div>
+        <div class="project-content">
+          <div class="project-header">
+            <h3 class="project-title"><a href="https://github.com/google/spatial-media/blob/master/docs/spatial-audio-rfc.md" target="_blank" rel="noopener noreferrer">Spatial Audio &amp; Immersive Media Platform</a></h3>
+            <div class="project-meta-wrap">
+              
+              <span class="project-meta">Google · 2015 – 2018</span>
+            </div>
+          </div>
+          <p class="project-summary">Led spatial audio (Ambisonics) and 360° video standardization across YouTube, Daydream, and Cardboard. Authored the open Spatial Audio metadata spec (adopted by YouTube, Facebook, Adobe, and Vimeo), co-built the C++ mobile spatial audio SDK and Unity plugins, created Jump Inspector, and presented at Google I/O 2016.</p>
+          <div class="project-footer">
+            <div class="project-links">
+              <a href="https://github.com/google/spatial-media/blob/master/docs/spatial-audio-rfc.md" target="_blank" rel="noopener noreferrer">Spatial Audio Spec</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <a href="https://www.youtube.com/watch?v=PlBWj7lT0Jg" target="_blank" rel="noopener noreferrer">Google I/O 2016 Talk</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <a href="https://www.youtube.com/watch?v=jrvEjtkpIPM" target="_blank" rel="noopener noreferrer">YouTube Demo</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <a href="https://www.youtube.com/watch?v=mJWodsZclP4" target="_blank" rel="noopener noreferrer">Spatial Audio on YouTube</a>
+            </div>
+          </div>
+        </div>
+      </article>
+      </section>
 
-<!-- 				<div class="post-header">
-					<span>
-						<span class="project-title">Code Golf and Project Euler</span>
-						<span class="tech">C++, APL, Mathematica, Python</span>
-					</span>
-					<time datetime="2011-12">December 2011</time>
-				</div>
-				<p>
-					<br class="clear" />
-				</p> -->
+      <section class="section-divider" data-filter-section aria-labelledby="earlier-archive">
+        <div class="section-header">
+          <h2 id="earlier-archive" class="section-title">Earlier Archive (2005 – 2013)</h2>
+        </div>
+        <div class="project-list compact">
+      <article class="project-row" data-categories="graphics-audio">
+        <div class="project-media">
+          <button type="button" class="media-trigger" data-lightbox-src="/img/steersuite.png" data-lightbox-caption="SteerSuite 3D navigation simulation" aria-label="Enlarge image for SteerSuite">
+            <img src="/img/steersuite.png" alt="SteerSuite 3D navigation simulation" loading="lazy">
+          </button>
+        </div>
+        <div class="project-content">
+          <div class="project-header">
+            <h3 class="project-title">SteerSuite</h3>
+            <div class="project-meta-wrap">
+              
+              <span class="project-meta">York University · Apr 2013</span>
+            </div>
+          </div>
+          <p class="project-summary">Worked on SteerSuite (an open-source C++ framework for 3D steering algorithms) for a research project and later as a contractor. Implemented stereoscopic 3D support and bug fixes in the simulator, extended a footstep-based navigation algorithm with new footstep types and stochastic planning, and reverse-engineered 3ds Max&#x27;s biped step format (.STP) to write an exporter for visualizing biped movement.</p>
+          <div class="project-footer">
+            <div class="project-links">
+              <button type="button" class="link-btn" data-lightbox-src="/img/steersuiteposter.png" data-lightbox-caption="SteerSuite — Research Poster">Research Poster</button>
+            </div>
+          </div>
+        </div>
+      </article>
 
+      <article class="project-row" data-categories="graphics-audio">
+        <div class="project-media">
+          <button type="button" class="media-trigger" data-lightbox-src="/img/iksolver.png" data-lightbox-caption="Inverse Kinematics Solver" aria-label="Enlarge image for Inverse Kinematics Solver">
+            <img src="/img/iksolver.png" alt="Inverse Kinematics Solver" loading="lazy">
+          </button>
+        </div>
+        <div class="project-content">
+          <div class="project-header">
+            <h3 class="project-title">Inverse Kinematics Solver</h3>
+            <div class="project-meta-wrap">
+              
+              <span class="project-meta">York University · Mar 2013</span>
+            </div>
+          </div>
+          <p class="project-summary">Built an inverse kinematics solver in C++ with Eigen and OpenGL for a graphics simulation and animation class. The character can trace a user-provided spline (as if drawing on a chalkboard), or you can control its hand placement directly with a mouse or Leap Motion.</p>
+        </div>
+      </article>
 
-				<div class="post-header" id="flickrwallpaper">
-					<span>
-						<span class="project-title">Flickr Wallpaper</span>
-						<span class="tech">Java, Android, JUnit, OpenGL ES, Flickr REST API</span>
-					</span>
-					<time datetime="2011-05">May 2011</time>
-				</div>
-				<p>
-					I developed an Android Live Wallpaper to display a moving arrangement of Flickr images from the user’s geolocation. I utilized test-driven development using JUnit for a large portion of this project. I created a generic texture atlas / texture packing class, which can pack arbitrary size images into a single large texture; this is primarily to allow the wallpaper to run on OpenGL ES 1.x, where texture sizes are restricted to powers of two, but performance is generally better as well.
-					<!-- insert videos of it here -->
-					<br class="clear" />
-				</p>
+      <article class="project-row" data-categories="graphics-audio">
+        <div class="project-media">
+          <button type="button" class="media-trigger" data-lightbox-src="/img/raytracer.png" data-lightbox-caption="C++ Ray Tracer render" aria-label="Enlarge image for Ray Tracer">
+            <img src="/img/raytracer.png" alt="C++ Ray Tracer render" loading="lazy">
+          </button>
+        </div>
+        <div class="project-content">
+          <div class="project-header">
+            <h3 class="project-title"><a href="https://github.com/dcower/raytracer" target="_blank" rel="noopener noreferrer">Ray Tracer</a></h3>
+            <div class="project-meta-wrap">
+              
+              <span class="project-meta">Nov 2012</span>
+            </div>
+          </div>
+          <p class="project-summary">A 3D ray tracer in C++ supporting triangle meshes, area lighting, dielectric surfaces, and stochastic methods, parallelized with OpenMP. Also wrote and unit-tested the vector/matrix math library and ray-primitive intersection routines.</p>
+          <div class="project-footer">
+            <div class="project-links">
+              <a href="https://github.com/dcower/raytracer" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+          </div>
+        </div>
+      </article>
 
+      <article class="project-row" data-categories="graphics-audio">
+        <div class="project-media">
+          <button type="button" class="media-trigger" data-youtube-id="otzomCrcVrA" data-youtube-title="Chameleon" aria-label="Play video for Chameleon">
+            <img src="/img/chameleon.jpg" alt="Chameleon animated short still" loading="lazy">
+            <span class="play-badge" aria-hidden="true"><span>&#9654;</span></span>
+          </button>
+        </div>
+        <div class="project-content">
+          <div class="project-header">
+            <h3 class="project-title"><a href="https://www.youtube.com/watch?v=otzomCrcVrA" target="_blank" rel="noopener noreferrer">Chameleon</a></h3>
+            <div class="project-meta-wrap">
+              
+              <span class="project-meta">York University · Oct 2012</span>
+            </div>
+          </div>
+          <p class="project-summary">Designed, modeled, animated, and directed a short film in C++ and OpenGL for an intro computer graphics class, along with a simple model exporter in MAXScript for 3ds Max.</p>
+          <div class="project-footer">
+            <div class="project-links">
+              <a href="https://www.youtube.com/watch?v=otzomCrcVrA" target="_blank" rel="noopener noreferrer">YouTube</a>
+            </div>
+          </div>
+        </div>
+      </article>
 
-				<div class="post-header" id="wavesim">
-					<span>
-						<span class="project-title">CUDA Wave Equation Simulation</span>
-						<span class="tech">C++, Objective-C, CUDA</span>
-					</span>
-					<time datetime="2009-04">April 2009</time>
-				</div>
-				<p>
-					<a href="/img/wavesim.png" data-lightbox="projects" title="CUDA Wave Equation Simulation">
-						<img src="/img/wavesim_thumb.jpg" class="project-right-img" alt="CUDA Wave Equation Simulation" />
-					</a>
-					During my undergraduate research assistantship, I implemented a 2D wave equation simulation using CUDA, with OpenGL for rendering and a Wii Remote for infrared-pen-based input; I used Objective-C for the Wii Remote-pairing code.
+      <article class="project-row" data-categories="graphics-audio">
+        <div class="project-media">
+          <button type="button" class="media-trigger" data-lightbox-src="/img/raymarcher.png" data-lightbox-caption="GLSL Ray Marcher render" aria-label="Enlarge image for Ray Marcher">
+            <img src="/img/raymarcher.png" alt="GLSL Ray Marcher render" loading="lazy">
+          </button>
+        </div>
+        <div class="project-content">
+          <div class="project-header">
+            <h3 class="project-title">Ray Marcher</h3>
+            <div class="project-meta-wrap">
+              
+              <span class="project-meta">Aug 2012</span>
+            </div>
+          </div>
+          <p class="project-summary">Wrote a GLSL shader implementing a real-time ray marcher using distance fields to render 3D implicit surfaces, with the driver app in C++/OpenGL. The distance fields are encoded directly in the shader using constructive solid geometry (CSG).</p>
+        </div>
+      </article>
 
-					<BR/><BR/>I presented an interactive display and poster (seen on the right) for it at the 2009 Boise State University Undergraduate Research Conference, titled, "Towards Integrated Visualization and Computation of Fluid Flows on Modern Graphics Hardware."
+      <article class="project-row" data-categories="ml-systems">
+        <div class="project-media">
+          <button type="button" class="media-trigger" data-lightbox-src="/img/lokiapp.jpg" data-lightbox-caption="Cat Camera Android app" aria-label="Enlarge image for Cat Camera">
+            <img src="/img/lokiapp.jpg" alt="Cat Camera Android app" loading="lazy">
+          </button>
+        </div>
+        <div class="project-content">
+          <div class="project-header">
+            <h3 class="project-title">Cat Camera</h3>
+            <div class="project-meta-wrap">
+              
+              <span class="project-meta">Apr 2012</span>
+            </div>
+          </div>
+          <p class="project-summary">Created this app in a day to play with OpenCV on Android. It takes a live camera feed and replaces human faces in view with cat faces.</p>
+        </div>
+      </article>
 
-					<a href="/img/wavesimposter.png" data-lightbox="projects" title="CUDA Wave Equation Simulation poster">
-						<img src="/img/wavesimposter_thumb.jpg" class="project-right-img" style="margin-top: 10px" alt="CUDA Wave Equation Simulation poster" />
-					</a>
+      <article class="project-row" data-categories="retro-games">
+        <div class="project-media">
+          <button type="button" class="media-trigger" data-lightbox-src="/img/centripetal.jpg" data-lightbox-caption="Centripetal game screenshot" aria-label="Enlarge image for Centripetal">
+            <img src="/img/centripetal.jpg" alt="Centripetal game screenshot" loading="lazy">
+          </button>
+        </div>
+        <div class="project-content">
+          <div class="project-header">
+            <h3 class="project-title"><a href="https://github.com/dcower/Centripetal" target="_blank" rel="noopener noreferrer">Centripetal</a></h3>
+            <div class="project-meta-wrap">
+              
+              <span class="project-meta">Feb 2012</span>
+            </div>
+          </div>
+          <p class="project-summary">Built an arcade game in under 48 hours using Kivy for the first Kivy Programming Contest, where it placed 4th. It&#x27;s essentially a circular version of Breakout, with music and sound effects I made for it.</p>
+          <div class="project-footer">
+            <div class="project-links">
+              <a href="https://github.com/dcower/Centripetal" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+          </div>
+        </div>
+      </article>
 
-					<br/><br/><a href="https://www.youtube.com/watch?v=F9Tf4-1I5-w">You can view a video of it on YouTube here.</a>
-					<br class="clear" />
-				</p>
+      <article class="project-row no-media" data-categories="graphics-audio">
+        <div class="project-content">
+          <div class="project-header">
+            <h3 class="project-title">Flickr Wallpaper</h3>
+            <div class="project-meta-wrap">
+              
+              <span class="project-meta">May 2011</span>
+            </div>
+          </div>
+          <p class="project-summary">An Android Live Wallpaper displaying a moving arrangement of Flickr photos from your geolocation, built largely with TDD (JUnit). Wrote a generic texture atlas packer to fit arbitrary image sizes into a single power-of-two texture for OpenGL ES 1.x.</p>
+        </div>
+      </article>
 
+      <article class="project-row" data-categories="graphics-audio">
+        <div class="project-media">
+          <button type="button" class="media-trigger" data-youtube-id="F9Tf4-1I5-w" data-youtube-title="CUDA Wave Equation Simulation" aria-label="Play video for CUDA Wave Equation Simulation">
+            <img src="/img/wavesim.png" alt="CUDA 2D wave equation simulation" loading="lazy">
+            <span class="play-badge" aria-hidden="true"><span>&#9654;</span></span>
+          </button>
+        </div>
+        <div class="project-content">
+          <div class="project-header">
+            <h3 class="project-title"><a href="https://www.youtube.com/watch?v=F9Tf4-1I5-w" target="_blank" rel="noopener noreferrer">CUDA Wave Equation Simulation</a></h3>
+            <div class="project-meta-wrap">
+              
+              <span class="project-meta">Boise State · Apr 2009</span>
+            </div>
+          </div>
+          <p class="project-summary">During my undergraduate research assistantship, I implemented a 2D wave equation simulation in CUDA with OpenGL rendering and a Wii Remote for infrared-pen input (using Objective-C for Wii Remote pairing). Presented as an interactive display and poster at the 2009 BSU Undergraduate Research Conference.</p>
+          <div class="project-footer">
+            <div class="project-links">
+              <a href="https://www.youtube.com/watch?v=F9Tf4-1I5-w" target="_blank" rel="noopener noreferrer">YouTube</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <button type="button" class="link-btn" data-lightbox-src="/img/wavesimposter.png" data-lightbox-caption="CUDA Wave Equation Simulation — Research Poster">Research Poster</button>
+            </div>
+          </div>
+        </div>
+      </article>
 
-				<div class="post-header" id="fluidsim">
-					<span>
-						<span class="project-title">CUDA Fluid Simulator</span>
-						<span class="tech">C, C++, CUDA</span>
-					</span>
-					<time datetime="2009-02">February 2009</time>
-				</div>
-				<p>
-					<a href="/img/fluidsim.png" data-lightbox="projects" title="CUDA Fluid Simulator">
-						<img src="/img/fluidsim_thumb.jpg" class="project-right-img" alt="CUDA Fluid Simulator" />
-					</a>
-					As part of my research assistantship, I developed an interactive visualization for an existing 3D fluid dynamics simulation, using OpenGL for rendering and the Wii Remote for virtual reality head tracking (ala <a href="http://johnnylee.net/projects/wii/">Johnny Chung Lee</a>). As input to the visualization, I converted serial CPU-based Navier-Stokes simulation code in C to parallelized GPGPU code using CUDA.
-					<br class="clear" />
-				</p>
+      <article class="project-row" data-categories="graphics-audio">
+        <div class="project-media">
+          <button type="button" class="media-trigger" data-lightbox-src="/img/fluidsim.png" data-lightbox-caption="CUDA 3D fluid simulator" aria-label="Enlarge image for CUDA Fluid Simulator">
+            <img src="/img/fluidsim.png" alt="CUDA 3D fluid simulator" loading="lazy">
+          </button>
+        </div>
+        <div class="project-content">
+          <div class="project-header">
+            <h3 class="project-title">CUDA Fluid Simulator</h3>
+            <div class="project-meta-wrap">
+              
+              <span class="project-meta">Boise State · Feb 2009</span>
+            </div>
+          </div>
+          <p class="project-summary">Developed an interactive OpenGL visualization for a 3D fluid dynamics simulation using a Wii Remote for head tracking (à la Johnny Chung Lee), converting serial CPU Navier-Stokes code in C to parallel GPGPU code in CUDA.</p>
+        </div>
+      </article>
 
+      <article class="project-row" data-categories="graphics-audio">
+        <div class="project-media">
+          <button type="button" class="media-trigger" data-lightbox-src="/img/cudaraytracer.png" data-lightbox-caption="CUDA Real-Time Ray Tracer" aria-label="Enlarge image for CUDA Ray Tracer">
+            <img src="/img/cudaraytracer.png" alt="CUDA Real-Time Ray Tracer" loading="lazy">
+          </button>
+        </div>
+        <div class="project-content">
+          <div class="project-header">
+            <h3 class="project-title">CUDA Ray Tracer</h3>
+            <div class="project-meta-wrap">
+              
+              <span class="project-meta">Nov 2008</span>
+            </div>
+          </div>
+          <p class="project-summary">A GPU-accelerated real-time 3D ray tracer in CUDA supporting bounded reflections and fake soft shadowing.</p>
+        </div>
+      </article>
 
-				<div class="post-header" id="cudaraytracer">
-					<span>
-						<span class="project-title">CUDA Ray Tracer</span>
-						<span class="tech">C++, CUDA</span>
-					</span>
-					<time datetime="2008-11">November 2008</time>
-				</div>
-				<p>
-					<a href="/img/cudaraytracer.png" data-lightbox="projects" title="CUDA Ray Tracer">
-						<img src="/img/cudaraytracer_thumb.jpg" class="project-right-img" alt="CUDA Ray Tracer" />
-					</a>
-					Using CUDA, I developed a GPU-accelerated real-time 3D ray tracer that supported (bounded) reflections and fake soft shadowing.
-					<br class="clear" />
-				</p>
+      <article class="project-row" data-categories="graphics-audio">
+        <div class="project-media">
+          <button type="button" class="media-trigger" data-youtube-id="P-LvpZAruCM" data-youtube-title="Spring Playground" aria-label="Play video for Spring Playground">
+            <img src="/img/springplayground.png" alt="Spring Playground 2D physics editor" loading="lazy">
+            <span class="play-badge" aria-hidden="true"><span>&#9654;</span></span>
+          </button>
+        </div>
+        <div class="project-content">
+          <div class="project-header">
+            <h3 class="project-title"><a href="https://www.youtube.com/watch?v=P-LvpZAruCM" target="_blank" rel="noopener noreferrer">Spring Playground</a></h3>
+            <div class="project-meta-wrap">
+              
+              <span class="project-meta">Boise State · Sep 2008</span>
+            </div>
+          </div>
+          <p class="project-summary">Built this instead of the traditional coursework for an introductory CS class: a small Java/Swing editor using Box2D and OpenGL where physics objects and springs can be added, removed, scaled, moved, and rotated with the mouse.</p>
+          <div class="project-footer">
+            <div class="project-links">
+              <a href="https://www.youtube.com/watch?v=P-LvpZAruCM" target="_blank" rel="noopener noreferrer">YouTube</a>
+            </div>
+          </div>
+        </div>
+      </article>
 
-				<div class="post-header" id="springplayground">
-					<span>
-						<span class="project-title">Spring Playground</span>
-						<span class="tech">Java, Swing, OpenGL, Box2D</span>
-					</span>
-					<time datetime="2008-09">September 2008</time>
-				</div>
-				<p>
-					<a href="/img/springplayground.png" data-lightbox="projects" title="Spring Playground">
-						<img src="/img/springplayground_thumb.jpg" class="project-right-img" alt="Spring Playground" />
-					</a>
-					I developed this application instead of doing the traditional coursework for an introductory computer science course. It's a small editor written in Java, using Swing for the GUI, where physics objects and springs can be added/removed and interacted with (scaled, moved, or rotated) via mouse input. The physics simulation uses the Box2D library.
+      <article class="project-row" data-categories="retro-games">
+        <div class="project-media">
+          <button type="button" class="media-trigger" data-lightbox-src="/img/replay.png" data-lightbox-caption="Replay game prototype" aria-label="Enlarge image for Replay Concept">
+            <img src="/img/replay.png" alt="Replay game prototype" loading="lazy">
+          </button>
+        </div>
+        <div class="project-content">
+          <div class="project-header">
+            <h3 class="project-title">Replay Concept</h3>
+            <div class="project-meta-wrap">
+              
+              <span class="project-meta">Jul 2007</span>
+            </div>
+          </div>
+          <p class="project-summary">A game concept prototyped in Flash/ActionScript for an Experimental Gameplay Competition with the theme &quot;replay.&quot;</p>
+        </div>
+      </article>
 
-					<br/><br/><a href="https://www.youtube.com/watch?v=P-LvpZAruCM">You can view a video of it on YouTube here.</a>
-					<br class="clear" />
-				</p>
+      <article class="project-row" data-categories="retro-games">
+        <div class="project-media">
+          <button type="button" class="media-trigger" data-youtube-id="gigUKRu-lVA" data-youtube-title="String Theory" aria-label="Play video for String Theory">
+            <img src="/img/stringtheory.jpg" alt="String Theory gameplay" loading="lazy">
+            <span class="play-badge" aria-hidden="true"><span>&#9654;</span></span>
+          </button>
+        </div>
+        <div class="project-content">
+          <div class="project-header">
+            <h3 class="project-title"><a href="https://www.youtube.com/watch?v=gigUKRu-lVA" target="_blank" rel="noopener noreferrer">String Theory</a></h3>
+            <div class="project-meta-wrap">
+              
+              <span class="project-meta">Aug 2006</span>
+            </div>
+          </div>
+          <p class="project-summary">Made during a summer in high school for the second Experimental Gameplay Competition (sponsored by RedOctane, producers of Guitar Hero), where it won 1st place. It&#x27;s a 2D platformer with octopus-like player movement designed to be played on a DDR dance pad, using an XML level format and a bundled level editor.</p>
+          <div class="project-footer">
+            <div class="project-links">
+              <a href="https://www.youtube.com/watch?v=gigUKRu-lVA" target="_blank" rel="noopener noreferrer">YouTube</a>
+            </div>
+          </div>
+        </div>
+      </article>
 
-				<div class="post-header"id="replayconcept">
-					<span>
-						<span class="project-title">Replay Concept</span>
-						<span class="tech">Flash, ActionScript</span>
-					</span>
-					<time datetime="2007-07">July 2007</time>
-				</div>
-				<p>
-					<a href="/img/replay.png" data-lightbox="projects" title="Replay Concept">
-						<img src="/img/replay_thumb.jpg" class="project-right-img" alt="Replay Concept" />
-					</a>
-					This is a game concept I developed for an Experimental Gameplay Competition where the goal was to create a game that fit the theme of "replay." I chose Flash because I had prototyped a few games in it prior to this project, and I found it to be a good platform for quick game concept development.
-					<br class="clear" />
-				</p>
+      <article class="project-row" data-categories="retro-games">
+        <div class="project-media bg-dark">
+          <button type="button" class="media-trigger" data-lightbox-src="/img/superbuttonboy2.png" data-lightbox-caption="Super Button Boy gameplay" aria-label="Enlarge image for Super Button Boy">
+            <img src="/img/superbuttonboy2.png" alt="Super Button Boy gameplay" class="fit-contain" loading="lazy">
+          </button>
+        </div>
+        <div class="project-content">
+          <div class="project-header">
+            <h3 class="project-title">Super Button Boy</h3>
+            <div class="project-meta-wrap">
+              
+              <span class="project-meta">Nov 2005</span>
+            </div>
+          </div>
+          <p class="project-summary">Made for a week-long one-button game competition with the theme &quot;collecting.&quot; Your score rises as you create fireballs (one press, a pause, two more) while jumping over holes in the ground (two presses, a pause, one more).</p>
+        </div>
+      </article>
+        </div>
+      </section>
+    </div>
+  </main>
 
-				<div class="post-header" id="stringtheory">
-					<span>
-						<span class="project-title">String Theory</span>
-						<span class="tech">C++, OpenGL, SDL, FMOD, TinyXML</span>
-					</span>
-					<time datetime="2006-08">August 2006</time>
-				</div>
-				<p>
-					<a href="/img/stringtheory.jpg" data-lightbox="projects" title="String Theory gameplay">
-						<img src="/img/stringtheory_thumb.jpg" class="project-right-img" alt="String Theory gameplay" />
-					</a>
-					I developed this game during a summer in high school for the second Experimental Gameplay Competition, sponsored by RedOctane, where it won 1st place. It's a 2D platformer that features innovative octopus-like player movement. The goal of the competition was to create an original game that can be played using a DDR-style dance pad. I used an XML-based format for the levels, and I provided a level editor packaged with the game.
-					<br/><br/><a href="https://www.youtube.com/watch?v=gigUKRu-lVA">You can view some gameplay on YouTube here.</a>
-					<!-- give a video link / embed AND download for the game -->
-					<br class="clear" />
-				</p>
-
-				<div class="post-header" id="superbuttonboy">
-					<span>
-						<span class="project-title">Super Button Boy</span>
-						<span class="tech">Python, Pygame</span>
-					</span>
-					<time datetime="2005-11">November 2005</time>
-				</div>
-				<p>
-					<a href="/img/superbuttonboy2.png" data-lightbox="projects" title="Super Button Boy gameplay">
-						<img src="/img/superbuttonboy2.png" class="project-right-img" alt="Super Button Boy gameplay" />
-					</a>
-					I made this game for a week-long competition to create a game that uses only one button during gameplay (and no other user input), with the theme of "collecting." The player's score rises as she creates fireballs (encoded by one button press, a pause, and two more), and the player must jump over the holes in the ground to survive (encoded by two button presses, a pause, and one more).
-
-					<!-- give a video link / embed AND download for the game -->
-					<br class="clear" />
-				</p>
-
-			</div>
-
-			<footer>
-				dillon@dcower.com
-			</footer>
-		</div>
-	</div>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><a href="mailto:dillon@dcower.com">dillon@dcower.com</a></span>
+      <span>© 2026 Dillon Cower</span>
+    </div>
+  </footer>
+  <dialog id="lightbox" class="lightbox" aria-label="Image preview">
+    <div class="lightbox-bar">
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+      <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close image preview">Close</button>
+    </div>
+    <img id="lightbox-img" class="lightbox-img" src="" alt="">
+  </dialog>
+  <script src="/js/site.js" defer></script>
 </body>
 </html>

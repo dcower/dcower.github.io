@@ -1,0 +1,697 @@
+[
+  {
+    "id": "anachronisms",
+    "group": "anachronisms",
+    "title": "Anachronistic Computing",
+    "context": "SNES SuperFX · Dreamcast VMU",
+    "categories": [
+      "retro-games",
+      "graphics-audio",
+      "ml-systems"
+    ],
+    "date": "2026",
+    "summary": "Interactive browser exhibits running modern generative models, 3D Gaussian splatting, multi-CPU music synthesis, pixel diffusion, and on-chip code generation on 1993 Super Nintendo (SNES SuperFX) and 1998 Sega Dreamcast VMU emulators.",
+    "tech": [
+      "SNES SuperFX",
+      "Dreamcast VMU",
+      "Python",
+      "Assembly",
+      "C"
+    ],
+    "image": "/img/anach_3dgs.gif",
+    "imageAlt": "Apple Vision Pro rendered with 3D Gaussian Splatting on SNES SuperFX",
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/dcower/anachronisms"
+      }
+    ],
+    "homeLinks": [
+      {
+        "label": "Live Gallery",
+        "url": "https://dcower.com/anachronisms/"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/dcower/anachronisms"
+      }
+    ],
+    "gallery": [
+      {
+        "label": "SNES 3D Gaussian Splats",
+        "image": "/img/anach_3dgs.gif",
+        "url": "https://dcower.com/anachronisms/snes/gaussian-splats/"
+      },
+      {
+        "label": "SNES Infinite Symphony",
+        "image": "/img/anach_music.gif",
+        "url": "https://dcower.com/anachronisms/snes/music-gen/v2/"
+      },
+      {
+        "label": "SNES Pixel Diffusion",
+        "image": "/img/anach_diffusion.gif",
+        "url": "https://dcower.com/anachronisms/snes/image-gen/diffusion/"
+      },
+      {
+        "label": "SNES Code-Gen & Mixer",
+        "image": "/img/anach_codegen.gif",
+        "url": "https://dcower.com/anachronisms/snes/code-gen/game-mixer/"
+      },
+      {
+        "label": "r/VMU (512B LM)",
+        "image": "/img/anach_vmu_lm.gif",
+        "url": "https://dcower.com/anachronisms/vmu/smol-language-model/"
+      },
+      {
+        "label": "CAT512 (VMU Cats)",
+        "image": "/img/anach_vmu_cats.gif",
+        "url": "https://dcower.com/anachronisms/vmu/image-gen/"
+      },
+      {
+        "label": "VMU CODE (Shaders)",
+        "image": "/img/anach_vmu_code.gif",
+        "url": "https://dcower.com/anachronisms/vmu/code-gen/"
+      }
+    ],
+    "galleryMoreUrl": "https://dcower.com/anachronisms/",
+    "badge": "vibecoded"
+  },
+  {
+    "id": "mix-alchemist",
+    "group": "audio",
+    "title": "Mix Alchemist — Auto Mixing",
+    "context": "Personal",
+    "category": "graphics-audio",
+    "date": "2026",
+    "summary": "Automated mixing and mastering pipeline for my music project RATAN, pairing closed-loop multi-track REAPER stem mixing with iterative mastering and blind A/B evaluation. Includes an interactive web walkthrough for comparing mixes across iterations.",
+    "tech": [
+      "Audio DSP",
+      "REAPER",
+      "Web Audio",
+      "Python"
+    ],
+    "image": "/img/mix_alchemist.png",
+    "imageAlt": "Mix Alchemist interactive mastering console and spectral RTA walkthrough",
+    "links": [
+      {
+        "label": "Interactive Walkthrough",
+        "url": "https://dcower.com/mix-alchemist/"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/dcower/mix-alchemist"
+      }
+    ],
+    "badge": "vibecoded"
+  },
+  {
+    "id": "sdf-gems",
+    "title": "SDF Gems",
+    "context": "Personal",
+    "category": "graphics-audio",
+    "date": "2026",
+    "summary": "An AI-assisted mathematical discovery project producing a modular 2D and 3D Signed Distance Field library in GLSL—covering exact primitives, analytical gradients, operators, and ray-stepping bounds, each with derivations and GPU-verified renders.",
+    "tech": [
+      "GLSL",
+      "Signed Distance Fields",
+      "Computer Graphics",
+      "Math"
+    ],
+    "image": "/img/sdf_gems.png",
+    "imageAlt": "Volumetric Cherenkov transition SDF render from sdf-gems",
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/dcower/sdf-gems"
+      }
+    ],
+    "badge": "vibecoded"
+  },
+  {
+    "id": "waymo_ml_data_infra",
+    "title": "ML Data Infrastructure & Efficiency Systems",
+    "context": "Waymo",
+    "category": "ml-systems",
+    "date": "2021 – Present",
+    "summary": "Architected ML data infrastructure at Waymo covering continuous data efficiency measurement to optimize labeling spend, extensible data validation and extraction pipelines, and large-scale model benchmarking used across perception teams.",
+    "tech": [
+      "Python",
+      "C++",
+      "Large-Scale Data",
+      "TensorFlow",
+      "JAX",
+      "System Design"
+    ],
+    "links": []
+  },
+  {
+    "id": "waymo_cinematic",
+    "title": "External Driving Visualization",
+    "context": "Waymo",
+    "category": "graphics-audio",
+    "date": "2021",
+    "summary": "Co-led engineering for a web-based visualization tool used to render driving scenes of the Waymo Driver for talks and public videos.",
+    "tech": [
+      "WebGL",
+      "TypeScript",
+      "React",
+      "Real-Time Graphics"
+    ],
+    "video": "/video/waymo_cinematic_short.mp4",
+    "imageAlt": "Driving visualization of the Waymo Driver",
+    "links": [
+      {
+        "label": "YouTube",
+        "url": "https://www.youtube.com/watch?v=2CVInKMz9cA"
+      }
+    ]
+  },
+  {
+    "id": "ratan-drain",
+    "group": "audio",
+    "title": "RATAN — Drain",
+    "context": "Album",
+    "category": "graphics-audio",
+    "date": "2020",
+    "summary": "An instrumental progressive metal album I wrote, recorded, and produced as my solo music project, RATAN.",
+    "tech": [
+      "Album",
+      "Instrumental Prog Metal",
+      "REAPER"
+    ],
+    "image": "/img/ratan_drain.jpg",
+    "imageAlt": "RATAN — Drain album artwork",
+    "links": [
+      {
+        "label": "ratan.band",
+        "url": "https://ratan.band/"
+      },
+      {
+        "label": "YouTube",
+        "url": "https://www.youtube.com/watch?v=Lbp7uu98iFo"
+      }
+    ]
+  },
+  {
+    "id": "del2rpp",
+    "group": "audio",
+    "title": "del2rpp: Deluge to REAPER Converter",
+    "context": "Personal",
+    "category": "graphics-audio",
+    "date": "2020",
+    "summary": "Open-source Python tool that converts Synthstrom Audible Deluge song files (.XML) into REAPER DAW projects (.RPP), preserving arrangement structure, kit MIDI notes, and audio clip paths. Used to produce my album, RATAN — Drain, and includes a Colab notebook for browser-based conversion.",
+    "tech": [
+      "Python",
+      "XML",
+      "REAPER",
+      "Music Tech"
+    ],
+    "image": "/img/del2rpp_thumbnail.png",
+    "imageAlt": "del2rpp Deluge to REAPER converter",
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/dcower/del2rpp"
+      }
+    ]
+  },
+  {
+    "id": "pydel",
+    "group": "audio",
+    "title": "pydel: Deluge Song File Parser",
+    "context": "Personal",
+    "category": "graphics-audio",
+    "date": "2020",
+    "summary": "Low-level Python library for parsing the XML song format used by the Synthstrom Audible Deluge sequencer/synthesizer. Powers del2rpp.",
+    "tech": [
+      "Python",
+      "XML",
+      "Music Tech"
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/dcower/pydel"
+      }
+    ]
+  },
+  {
+    "id": "google_duo_upsampling",
+    "title": "Video Call Frame Rate Upsampling",
+    "context": "Google",
+    "category": "ml-systems",
+    "date": "2019",
+    "summary": "Invented and shipped a temporal frame-rate upsampler for Google Duo on Pixel 4. Uses MediaPipe 3D face tracking in C++/OpenGL to synthesize intermediate frames from low-FPS video, locking output to the display refresh rate. Patented (WO 2021/025717 A1).",
+    "tech": [
+      "C++",
+      "OpenGL",
+      "MediaPipe",
+      "Android",
+      "Real-Time Video"
+    ],
+    "image": "/img/frame_rate_upsampling.png",
+    "imageAlt": "Google Duo frame rate upsampling on Pixel 4",
+    "brightImage": true,
+    "fitContain": "light",
+    "links": [
+      {
+        "label": "Pixel Feature Drop Blog",
+        "url": "https://blog.google/products-and-platforms/devices/pixel/more-helpful-pixel-features/"
+      }
+    ]
+  },
+  {
+    "id": "shadertoy-tool",
+    "title": "Procedural Tool Album Art Shaders",
+    "context": "Shadertoy",
+    "category": "graphics-audio",
+    "date": "2019",
+    "summary": "Procedurally generated 3D raymarched SDF reimaginings of Tool's Undertow and Fear Inoculum album art, complete with procedural audio, written in GLSL on Shadertoy.",
+    "tech": [
+      "GLSL",
+      "Raymarching",
+      "Signed Distance Fields",
+      "Procedural Audio",
+      "Shadertoy"
+    ],
+    "gallery": [
+      {
+        "label": "Fear Inoculum (Shadertoy ↗)",
+        "image": "/img/shader_fear_inoculum.jpg",
+        "url": "https://www.shadertoy.com/view/3tjXR1"
+      },
+      {
+        "label": "Undertow (Shadertoy ↗)",
+        "image": "/img/shader_undertow.jpg",
+        "url": "https://www.shadertoy.com/view/wlXSRj"
+      }
+    ],
+    "links": [
+      {
+        "label": "Fear Inoculum (YouTube)",
+        "url": "https://www.youtube.com/watch?v=Gf2H5PZoPeA"
+      },
+      {
+        "label": "Undertow (YouTube)",
+        "url": "https://www.youtube.com/watch?v=uERhSuFRKgw"
+      }
+    ]
+  },
+  {
+    "id": "mf-utils",
+    "group": "audio",
+    "title": "mf-utils: Arturia MicroFreak Utilities",
+    "context": "Personal",
+    "category": "graphics-audio",
+    "date": "2019",
+    "summary": "Reverse-engineered the Arturia MicroFreak synthesizer firmware format (.mff) and built wavetabula, a Python CLI for extracting, editing, and replacing wavetables inside firmware images.",
+    "tech": [
+      "Python",
+      "Reverse Engineering",
+      "Audio DSP",
+      "Music Tech"
+    ],
+    "image": "/img/mf_utils.jpg",
+    "imageAlt": "Arturia MicroFreak custom wavetables demo (mf-utils)",
+    "youtubeId": "_UPwNXIb_7o",
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/dcower/mf-utils"
+      },
+      {
+        "label": "YouTube Demo",
+        "url": "https://www.youtube.com/watch?v=_UPwNXIb_7o"
+      }
+    ]
+  },
+  {
+    "id": "google_speech_to_facial_animation",
+    "title": "Real-Time Speech-to-Facial Animation",
+    "context": "Google",
+    "category": "ml-systems",
+    "date": "2018",
+    "summary": "Research project generating real-time 3D facial animation directly from speech audio using WaveNet-inspired TensorFlow models. Built capture tools, training pipelines, and perceptual evaluation studies.",
+    "tech": [
+      "C++",
+      "TensorFlow",
+      "Python",
+      "WaveNet",
+      "Audio ML"
+    ],
+    "links": []
+  },
+  {
+    "id": "google_vr_video_playback_sdk",
+    "title": "VR Video Playback SDK for Unity",
+    "context": "Google",
+    "category": "graphics-audio",
+    "date": "2016 – 2017",
+    "summary": "Led a 3-engineer team to design and build a cross-platform C++/C# VR video playback SDK for Unity targeting Daydream/Android, macOS, and Windows.",
+    "tech": [
+      "C++",
+      "C#",
+      "Unity",
+      "Android",
+      "360° Video"
+    ],
+    "links": [
+      {
+        "label": "Google Daydream",
+        "url": "https://developers.google.com/vr/discover/daydream"
+      }
+    ]
+  },
+  {
+    "id": "google_spatial_audio_platform",
+    "title": "Spatial Audio & Immersive Media Platform",
+    "context": "Google",
+    "category": "graphics-audio",
+    "date": "2015 – 2018",
+    "summary": "Led spatial audio (Ambisonics) and 360° video standardization across YouTube, Daydream, and Cardboard. Authored the open Spatial Audio metadata spec (adopted by YouTube, Facebook, Adobe, and Vimeo), co-built the C++ mobile spatial audio SDK and Unity plugins, created Jump Inspector, and presented at Google I/O 2016.",
+    "tech": [
+      "Ambisonics",
+      "Spatial Audio",
+      "C++",
+      "Android",
+      "Unity",
+      "Open Standards"
+    ],
+    "image": "/img/spatial_audio.jpg",
+    "imageAlt": "Spatial Audio & Immersive Media Platform demo",
+    "youtubeId": "jrvEjtkpIPM",
+    "links": [
+      {
+        "label": "Spatial Audio Spec",
+        "url": "https://github.com/google/spatial-media/blob/master/docs/spatial-audio-rfc.md"
+      },
+      {
+        "label": "Google I/O 2016 Talk",
+        "url": "https://www.youtube.com/watch?v=PlBWj7lT0Jg"
+      },
+      {
+        "label": "YouTube Demo",
+        "url": "https://www.youtube.com/watch?v=jrvEjtkpIPM"
+      },
+      {
+        "label": "Spatial Audio on YouTube",
+        "url": "https://www.youtube.com/watch?v=mJWodsZclP4"
+      }
+    ]
+  },
+  {
+    "id": "steersuite",
+    "title": "SteerSuite",
+    "context": "York University",
+    "category": "graphics-audio",
+    "date": "Apr 2013",
+    "summary": "Worked on SteerSuite (an open-source C++ framework for 3D steering algorithms) for a research project and later as a contractor. Implemented stereoscopic 3D support and bug fixes in the simulator, extended a footstep-based navigation algorithm with new footstep types and stochastic planning, and reverse-engineered 3ds Max's biped step format (.STP) to write an exporter for visualizing biped movement.",
+    "tech": [
+      "C++",
+      "OpenGL",
+      "MAXScript"
+    ],
+    "image": "/img/steersuite.png",
+    "imageAlt": "SteerSuite 3D navigation simulation",
+    "auxImage": "/img/steersuiteposter.png",
+    "auxLabel": "Research Poster",
+    "links": [],
+    "archive": true
+  },
+  {
+    "id": "iksolver",
+    "title": "Inverse Kinematics Solver",
+    "context": "York University",
+    "category": "graphics-audio",
+    "date": "Mar 2013",
+    "summary": "Built an inverse kinematics solver in C++ with Eigen and OpenGL for a graphics simulation and animation class. The character can trace a user-provided spline (as if drawing on a chalkboard), or you can control its hand placement directly with a mouse or Leap Motion.",
+    "tech": [
+      "C++",
+      "Eigen",
+      "OpenGL",
+      "Leap Motion"
+    ],
+    "image": "/img/iksolver.png",
+    "imageAlt": "Inverse Kinematics Solver",
+    "links": [],
+    "archive": true
+  },
+  {
+    "id": "raytracer",
+    "title": "Ray Tracer",
+    "context": "Personal",
+    "category": "graphics-audio",
+    "date": "Nov 2012",
+    "summary": "A 3D ray tracer in C++ supporting triangle meshes, area lighting, dielectric surfaces, and stochastic methods, parallelized with OpenMP. Also wrote and unit-tested the vector/matrix math library and ray-primitive intersection routines.",
+    "tech": [
+      "C++",
+      "OpenMP"
+    ],
+    "image": "/img/raytracer.png",
+    "imageAlt": "C++ Ray Tracer render",
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/dcower/raytracer"
+      }
+    ],
+    "archive": true
+  },
+  {
+    "id": "chameleon",
+    "title": "Chameleon",
+    "context": "York University",
+    "category": "graphics-audio",
+    "date": "Oct 2012",
+    "summary": "Designed, modeled, animated, and directed a short film in C++ and OpenGL for an intro computer graphics class, along with a simple model exporter in MAXScript for 3ds Max.",
+    "tech": [
+      "C++",
+      "OpenGL",
+      "MAXScript"
+    ],
+    "image": "/img/chameleon.jpg",
+    "imageAlt": "Chameleon animated short still",
+    "youtubeId": "otzomCrcVrA",
+    "links": [
+      {
+        "label": "YouTube",
+        "url": "https://www.youtube.com/watch?v=otzomCrcVrA"
+      }
+    ],
+    "archive": true
+  },
+  {
+    "id": "raymarcher",
+    "title": "Ray Marcher",
+    "context": "Personal",
+    "category": "graphics-audio",
+    "date": "Aug 2012",
+    "summary": "Wrote a GLSL shader implementing a real-time ray marcher using distance fields to render 3D implicit surfaces, with the driver app in C++/OpenGL. The distance fields are encoded directly in the shader using constructive solid geometry (CSG).",
+    "tech": [
+      "C++",
+      "OpenGL",
+      "GLSL"
+    ],
+    "image": "/img/raymarcher.png",
+    "imageAlt": "GLSL Ray Marcher render",
+    "links": [],
+    "archive": true
+  },
+  {
+    "id": "catcamera",
+    "title": "Cat Camera",
+    "context": "Personal",
+    "category": "ml-systems",
+    "date": "Apr 2012",
+    "summary": "Created this app in a day to play with OpenCV on Android. It takes a live camera feed and replaces human faces in view with cat faces.",
+    "tech": [
+      "Java",
+      "Android",
+      "OpenCV"
+    ],
+    "image": "/img/lokiapp.jpg",
+    "imageAlt": "Cat Camera Android app",
+    "links": [],
+    "archive": true
+  },
+  {
+    "id": "centripetal",
+    "title": "Centripetal",
+    "context": "Personal",
+    "category": "retro-games",
+    "date": "Feb 2012",
+    "summary": "Built an arcade game in under 48 hours using Kivy for the first Kivy Programming Contest, where it placed 4th. It's essentially a circular version of Breakout, with music and sound effects I made for it.",
+    "tech": [
+      "Python",
+      "Kivy"
+    ],
+    "image": "/img/centripetal.jpg",
+    "imageAlt": "Centripetal game screenshot",
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/dcower/Centripetal"
+      }
+    ],
+    "archive": true
+  },
+  {
+    "id": "flickrwallpaper",
+    "title": "Flickr Wallpaper",
+    "context": "Personal",
+    "category": "graphics-audio",
+    "date": "May 2011",
+    "summary": "An Android Live Wallpaper displaying a moving arrangement of Flickr photos from your geolocation, built largely with TDD (JUnit). Wrote a generic texture atlas packer to fit arbitrary image sizes into a single power-of-two texture for OpenGL ES 1.x.",
+    "tech": [
+      "Java",
+      "Android",
+      "JUnit",
+      "OpenGL ES",
+      "Flickr API"
+    ],
+    "links": [],
+    "archive": true
+  },
+  {
+    "id": "wavesim",
+    "title": "CUDA Wave Equation Simulation",
+    "context": "Boise State University",
+    "category": "graphics-audio",
+    "date": "Apr 2009",
+    "summary": "During my undergraduate research assistantship, I implemented a 2D wave equation simulation in CUDA with OpenGL rendering and a Wii Remote for infrared-pen input (using Objective-C for Wii Remote pairing). Presented as an interactive display and poster at the 2009 BSU Undergraduate Research Conference.",
+    "tech": [
+      "C++",
+      "Objective-C",
+      "CUDA",
+      "OpenGL"
+    ],
+    "image": "/img/wavesim.png",
+    "imageAlt": "CUDA 2D wave equation simulation",
+    "auxImage": "/img/wavesimposter.png",
+    "auxLabel": "Research Poster",
+    "youtubeId": "F9Tf4-1I5-w",
+    "links": [
+      {
+        "label": "YouTube",
+        "url": "https://www.youtube.com/watch?v=F9Tf4-1I5-w"
+      }
+    ],
+    "archive": true
+  },
+  {
+    "id": "fluidsim",
+    "title": "CUDA Fluid Simulator",
+    "context": "Boise State University",
+    "category": "graphics-audio",
+    "date": "Feb 2009",
+    "summary": "Developed an interactive OpenGL visualization for a 3D fluid dynamics simulation using a Wii Remote for head tracking (à la Johnny Chung Lee), converting serial CPU Navier-Stokes code in C to parallel GPGPU code in CUDA.",
+    "tech": [
+      "C",
+      "C++",
+      "CUDA",
+      "OpenGL"
+    ],
+    "image": "/img/fluidsim.png",
+    "imageAlt": "CUDA 3D fluid simulator",
+    "links": [],
+    "archive": true
+  },
+  {
+    "id": "cudaraytracer",
+    "title": "CUDA Ray Tracer",
+    "context": "Personal",
+    "category": "graphics-audio",
+    "date": "Nov 2008",
+    "summary": "A GPU-accelerated real-time 3D ray tracer in CUDA supporting bounded reflections and fake soft shadowing.",
+    "tech": [
+      "C++",
+      "CUDA"
+    ],
+    "image": "/img/cudaraytracer.png",
+    "imageAlt": "CUDA Real-Time Ray Tracer",
+    "links": [],
+    "archive": true
+  },
+  {
+    "id": "springplayground",
+    "title": "Spring Playground",
+    "context": "Boise State University",
+    "category": "graphics-audio",
+    "date": "Sep 2008",
+    "summary": "Built this instead of the traditional coursework for an introductory CS class: a small Java/Swing editor using Box2D and OpenGL where physics objects and springs can be added, removed, scaled, moved, and rotated with the mouse.",
+    "tech": [
+      "Java",
+      "Swing",
+      "OpenGL",
+      "Box2D"
+    ],
+    "image": "/img/springplayground.png",
+    "imageAlt": "Spring Playground 2D physics editor",
+    "youtubeId": "P-LvpZAruCM",
+    "links": [
+      {
+        "label": "YouTube",
+        "url": "https://www.youtube.com/watch?v=P-LvpZAruCM"
+      }
+    ],
+    "archive": true
+  },
+  {
+    "id": "replayconcept",
+    "title": "Replay Concept",
+    "context": "Personal",
+    "category": "retro-games",
+    "date": "Jul 2007",
+    "summary": "A game concept prototyped in Flash/ActionScript for an Experimental Gameplay Competition with the theme \"replay.\"",
+    "tech": [
+      "Flash",
+      "ActionScript"
+    ],
+    "image": "/img/replay.png",
+    "imageAlt": "Replay game prototype",
+    "links": [],
+    "archive": true
+  },
+  {
+    "id": "stringtheory",
+    "title": "String Theory",
+    "context": "Personal",
+    "category": "retro-games",
+    "date": "Aug 2006",
+    "summary": "Made during a summer in high school for the second Experimental Gameplay Competition (sponsored by RedOctane, producers of Guitar Hero), where it won 1st place. It's a 2D platformer with octopus-like player movement designed to be played on a DDR dance pad, using an XML level format and a bundled level editor.",
+    "tech": [
+      "C++",
+      "OpenGL",
+      "SDL",
+      "FMOD",
+      "TinyXML"
+    ],
+    "image": "/img/stringtheory.jpg",
+    "imageAlt": "String Theory gameplay",
+    "youtubeId": "gigUKRu-lVA",
+    "links": [
+      {
+        "label": "YouTube",
+        "url": "https://www.youtube.com/watch?v=gigUKRu-lVA"
+      }
+    ],
+    "archive": true
+  },
+  {
+    "id": "superbuttonboy",
+    "title": "Super Button Boy",
+    "context": "Personal",
+    "category": "retro-games",
+    "date": "Nov 2005",
+    "summary": "Made for a week-long one-button game competition with the theme \"collecting.\" Your score rises as you create fireballs (one press, a pause, two more) while jumping over holes in the ground (two presses, a pause, one more).",
+    "tech": [
+      "Python",
+      "Pygame"
+    ],
+    "image": "/img/superbuttonboy2.png",
+    "imageAlt": "Super Button Boy gameplay",
+    "fitContain": "dark",
+    "links": [],
+    "archive": true
+  }
+]

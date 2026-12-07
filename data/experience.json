@@ -1,0 +1,239 @@
+{
+  "roles": [
+    {
+      "id": "waymo",
+      "company": "Waymo",
+      "title": "Staff Software Engineer, Tech Lead / Manager — ML Data Infrastructure",
+      "duration": "Dec 2019 – Present",
+      "location": "Seattle, WA",
+      "logo": "/img/waymo.svg",
+      "description": [],
+      "highlights": [
+        "Lead an ML data infrastructure team for Waymo's perception models, setting multi-year technical strategy, growing the team, and developing engineers into technical leads.",
+        "Led large-scale data migrations for core perception models onto shared data infrastructure to support faster, more reliable data workflows at greater scale.",
+        "Drove adoption of agentic AI workflows to automate ML data operations and rapidly prototype new infrastructure and ML modeling techniques to accelerate iteration.",
+        "Co-led cross-org design and execution for one of Waymo's largest shared foundation-model datasets, aligning modeling and infrastructure teams on shared requirements and disciplined scaling practices.",
+        "Founded a shared model-level benchmarking platform and scalable data pipeline to compare onboard and foundation models.",
+        "Built data efficiency measurement and dataset validation systems to optimize labeling spend, and piloted foundation-model auto-labeling.",
+        "Co-led a driving data visualization tool used for conference talks and public Waymo videos."
+      ],
+      "tags": [
+        "ML Data Infrastructure",
+        "Large-Scale Data Systems",
+        "Model Evaluation",
+        "Data Visualization",
+        "Python",
+        "C++"
+      ],
+      "publications": [
+        {
+          "title": "Depth Estimation Matters Most: Improving Per-Object Depth Estimation for Monocular 3D Detection and Tracking",
+          "venue": "ICRA 2022",
+          "date": "May 2022",
+          "url": "https://ieeexplore.ieee.org/document/9811749"
+        }
+      ],
+      "patents": [
+        {
+          "title": "Synthesizing three-dimensional visualizations from perspectives of onboard sensors of autonomous vehicles",
+          "id": "US 2022/0254108 A1",
+          "date": "Aug 2022",
+          "url": "https://patents.google.com/patent/US20220254108A1/"
+        },
+        {
+          "title": "Three-dimensional location prediction from images",
+          "id": "US 2022/0180549 A1",
+          "date": "Jun 2022",
+          "url": "https://patents.google.com/patent/US20220180549A1/"
+        }
+      ],
+      "links": []
+    },
+    {
+      "id": "google",
+      "company": "Google",
+      "title": "Technical Lead / Manager",
+      "duration": "Sep 2014 – Dec 2019",
+      "location": "Seattle, WA",
+      "logo": "/img/google.svg",
+      "description": [],
+      "highlights": [
+        "Led teams building AR/VR video calling and immersive media technologies across Pixel, YouTube, Daydream, and Cardboard.",
+        "Invented and shipped ML-driven frame-rate upsampling for Google Duo on Pixel 4, and led research on real-time speech-to-facial animation.",
+        "Authored the open Spatial Audio metadata specification (adopted by YouTube, Facebook, Adobe, and Vimeo) and co-designed Google's mobile 3D spatial audio SDK.",
+        "Built cross-platform Unity VR video playback SDKs and creator tools (Jump Inspector), and spoke on VR media engineering at Google I/O 2016."
+      ],
+      "tags": [
+        "AR/VR",
+        "Real-Time Video",
+        "Spatial Audio",
+        "Ambisonics",
+        "360° Video",
+        "C++",
+        "Android",
+        "Unity"
+      ],
+      "publications": [
+        {
+          "title": "Live head avatar using a single camera",
+          "venue": "Technical Disclosure Commons",
+          "date": "May 2019",
+          "url": "https://scholar.google.com/scholar?oi=bibs&cluster=89275005794531552"
+        }
+      ],
+      "patents": [
+        {
+          "title": "Video lighting using depth and virtual lights",
+          "id": "US 10,916,051 B2",
+          "date": "Feb 2021",
+          "url": "https://patents.google.com/patent/US10916051B2/"
+        },
+        {
+          "title": "Face-based frame packing for video calls",
+          "id": "WO 2021/034338 A1",
+          "date": "Feb 2021",
+          "url": "https://patents.google.com/patent/WO2021034338A1/"
+        },
+        {
+          "title": "Face-based frame rate upsampling for video calls",
+          "id": "WO 2021/025717 A1",
+          "date": "Feb 2021",
+          "url": "https://patents.google.com/patent/WO2021025717A1/"
+        },
+        {
+          "title": "Streaming spherical video",
+          "id": "US 2016/0352791 A1",
+          "date": "Dec 2020",
+          "url": "https://patents.google.com/patent/US20160352791A1/"
+        },
+        {
+          "title": "Puppeteering Remote Avatar by Facial Expressions",
+          "id": "US 2021/0056747 A1",
+          "date": "May 2019",
+          "url": "https://patents.google.com/patent/US20210056747A1/"
+        }
+      ],
+      "links": [
+        {
+          "label": "Smoother Video Calls on Pixel 4 (Google Blog)",
+          "url": "https://blog.google/products-and-platforms/devices/pixel/more-helpful-pixel-features/"
+        },
+        {
+          "label": "Spatial Audio Metadata Spec (GitHub)",
+          "url": "https://github.com/google/spatial-media/blob/master/docs/spatial-audio-rfc.md"
+        }
+      ]
+    },
+    {
+      "id": "ibm",
+      "company": "IBM",
+      "title": "Software Developer, Compiler Optimization",
+      "duration": "May 2013 – Sep 2014",
+      "location": "Toronto, ON",
+      "logo": "/img/ibm.svg",
+      "description": [],
+      "highlights": [
+        "Developed low-level backend optimizations for IBM's XL C/C++/Fortran compilers targeting z/Architecture and PowerPC.",
+        "Led SIMD (Vector Multimedia Extension) compiler support and optimizations for z/Architecture, improved register allocation, contributed to C++ coding standards, and built internal debugging tools."
+      ],
+      "tags": [
+        "Compiler Optimization",
+        "SIMD (z/Arch, PowerPC)",
+        "Register Allocation",
+        "C++"
+      ],
+      "publications": [],
+      "patents": [],
+      "links": []
+    },
+    {
+      "id": "yorku",
+      "company": "York University",
+      "title": "Software Development Consultant",
+      "duration": "Mar 2013 – May 2013",
+      "location": "Toronto, ON",
+      "logo": "/img/york_university.svg",
+      "description": [],
+      "highlights": [
+        "Built Python experiment software for the School of Kinesiology during my final undergrad semester.",
+        "Extended the SteerSuite C++ crowd simulation framework for the Graphics and Media at York (GMY) lab with stereoscopic 3D support and footstep navigation (jumping, running, and stochastic planning)."
+      ],
+      "tags": [
+        "C++",
+        "Python",
+        "3D Simulation",
+        "Navigation Algorithms"
+      ],
+      "publications": [],
+      "patents": [],
+      "links": []
+    },
+    {
+      "id": "boisestate",
+      "company": "Boise State University",
+      "title": "Undergraduate Research Assistant",
+      "duration": "Nov 2008 – May 2009",
+      "location": "Boise, ID",
+      "logo": "/img/boise_state_university.svg",
+      "description": [],
+      "highlights": [
+        "Built GPU-accelerated physics simulations in CUDA and OpenGL: a parallel 3D Navier-Stokes fluid solver with Wii Remote IR head tracking, and a 2D wave equation simulation with IR-pen interaction via a Wii Remote.",
+        "Presented the work at the 2009 Boise State University Undergraduate Research Conference."
+      ],
+      "tags": [
+        "CUDA",
+        "OpenGL",
+        "Fluid Simulation",
+        "C / C++"
+      ],
+      "publications": [],
+      "patents": [],
+      "links": []
+    }
+  ],
+  "education": [
+    {
+      "institution": "York University",
+      "degree": "B.Sc. Honors, Computer Science",
+      "date": "2013",
+      "location": "Toronto, ON",
+      "honors": [
+        "Faculty of Science and Engineering Gold Medal for Academic Excellence",
+        "First Class with Distinction"
+      ]
+    },
+    {
+      "institution": "Boise State University",
+      "degree": "Undergraduate Studies & Research, Computer Science",
+      "date": "2008 – 2010",
+      "location": "Boise, ID",
+      "honors": []
+    }
+  ],
+  "talks": [
+    {
+      "title": "Engineering Cinematic VR",
+      "venue": "Google I/O 2016",
+      "date": "May 2016",
+      "url": "https://www.youtube.com/watch?v=PlBWj7lT0Jg"
+    },
+    {
+      "title": "Extending a Dynamic Footstep Navigation Algorithm (Poster)",
+      "venue": "York University",
+      "date": "Apr 2013",
+      "url": "/img/steersuiteposter.png"
+    },
+    {
+      "title": "Towards Individualised Code Encryption, Obfuscation, and Tamper Resistance",
+      "venue": "MAA Pacific Northwest Section Meeting",
+      "date": "Jun 2010",
+      "url": "http://sections.maa.org/pnw/meeting/programs/2010-program.pdf"
+    },
+    {
+      "title": "Towards Integrated Visualization and Computation of Fluid Flows on Modern Graphics Hardware (Poster)",
+      "venue": "Boise State University Undergraduate Research Conference",
+      "date": "Apr 2009",
+      "url": "/img/wavesimposter.png"
+    }
+  ]
+}

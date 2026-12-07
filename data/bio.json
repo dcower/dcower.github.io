@@ -1,0 +1,30 @@
+{
+  "name": "Dillon Cower",
+  "title": "Dillon Cower — Software Engineer",
+  "url": "https://dcower.com",
+  "email": "dillon@dcower.com",
+  "location": "Seattle, WA",
+  "photo": "/img/me.jpg",
+  "metaDescription": "Dillon Cower — Tech Lead / Manager near Seattle working on ML data infrastructure at Waymo, computer graphics, audio DSP, and compiler optimization.",
+  "greeting": "Hi, I'm Dillon.",
+  "lead": "I'm a Tech Lead / Manager at Waymo near Seattle, working on ML data infrastructure for autonomous vehicles.",
+  "paragraphs": [
+    "Previously, I led AR/VR video calling and spatial media teams at Google (Pixel, YouTube, Daydream, Cardboard) and worked on C/C++ compiler optimizations at IBM.",
+    "Outside of work, I build graphics and audio tools, tinker with weird side projects, and make prog metal music."
+  ],
+  "links": [
+    { "label": "GitHub", "url": "https://github.com/dcower" },
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/dcower" },
+    { "label": "Music", "url": "https://ratan.band" },
+    { "label": "Code Golf", "url": "https://codegolf.stackexchange.com/users/3284/dillon-cower" },
+    { "label": "Email", "url": "mailto:dillon@dcower.com" }
+  ],
+  "featuredProjectIds": [
+    "anachronisms",
+    "mix-alchemist",
+    "waymo_cinematic",
+    "ratan-drain",
+    "mf-utils",
+    "google_duo_upsampling"
+  ]
+}
