@@ -6,7 +6,6 @@
   "location": "Seattle, WA",
   "photo": "/img/me.jpg",
   "metaDescription": "Dillon Cower — Tech Lead / Manager near Seattle working on ML data infrastructure at Waymo, computer graphics, audio DSP, and compiler optimization.",
-  "greeting": "Hi, I'm Dillon.",
   "lead": "I'm a Tech Lead / Manager at Waymo near Seattle, working on ML data infrastructure for autonomous vehicles.",
   "paragraphs": [
     "Previously, I led AR/VR video calling and spatial media teams at Google (Pixel, YouTube, Daydream, Cardboard) and worked on C/C++ compiler optimizations at IBM.",

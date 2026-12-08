@@ -275,7 +275,7 @@ def build_home(bio: dict, projects: list[dict]) -> str:
 
     body = f"""      <section class="hero">
         <div class="hero-body">
-          <h1>{esc(bio['greeting'])}</h1>
+          <h1 class="sr-only">{esc(bio['name'])}</h1>
           <p class="hero-lead">{esc(bio['lead'])}</p>
           {paragraphs_html}
           <div class="inline-links">
