@@ -13,6 +13,7 @@ from __future__ import annotations
 import datetime
 import html
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -28,6 +29,19 @@ MOON_ICON = '<svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="curr
 
 def esc(text: str) -> str:
     return html.escape(str(text), quote=True)
+
+
+def render_inline_md(text: str) -> str:
+    """Escape text while converting safe inline [label](https://...) markdown links."""
+    parts: list[str] = []
+    last = 0
+    for m in re.finditer(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", text):
+        parts.append(esc(text[last : m.start()]))
+        label, url = m.group(1), m.group(2)
+        parts.append(f'<a href="{esc(url)}" target="_blank" rel="noopener noreferrer">{esc(label)}</a>')
+        last = m.end()
+    parts.append(esc(text[last:]))
+    return "".join(parts)
 
 
 def load_json(name: str):
@@ -270,7 +284,7 @@ def build_home(bio: dict, projects: list[dict]) -> str:
     by_id = {p["id"]: p for p in projects}
     featured = [by_id[pid] for pid in bio.get("featuredProjectIds", []) if pid in by_id]
 
-    paragraphs_html = "\n          ".join(f"<p>{esc(p)}</p>" for p in bio["paragraphs"])
+    paragraphs_html = "\n          ".join(f"<p>{render_inline_md(p)}</p>" for p in bio["paragraphs"])
     featured_html = "\n".join(render_project_row(p, show_groups=False) for p in featured)
 
     body = f"""      <section class="hero">
@@ -329,6 +343,24 @@ def render_role(role: dict) -> str:
         tags_html = f'\n        <p class="role-skills">{tags_str}</p>'
 
     subsections: list[str] = []
+
+    if role.get("awards"):
+        items = []
+        for aw in role["awards"]:
+            meta_parts = [p for p in (aw.get("venue"), aw.get("date")) if p]
+            meta_html = f' <span class="artifact-meta">{" · ".join(esc(p) for p in meta_parts)}</span>' if meta_parts else ""
+            if aw.get("url"):
+                items.append(f'<li><a href="{esc(aw["url"])}" target="_blank" rel="noopener noreferrer">{esc(aw["title"])}</a>{meta_html}</li>')
+            else:
+                items.append(f'<li><span>{esc(aw["title"])}</span>{meta_html}</li>')
+        items_html = "\n            ".join(items)
+        subsections.append(f"""
+        <div class="role-subsection">
+          <h3 class="role-subsection-label">Awards</h3>
+          <ul class="artifact-list">
+            {items_html}
+          </ul>
+        </div>""")
 
     if role.get("publications"):
         items = "\n            ".join(

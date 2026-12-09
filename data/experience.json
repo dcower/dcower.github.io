@@ -73,6 +73,13 @@
         "Android",
         "Unity"
       ],
+      "awards": [
+        {
+          "title": "Technology & Engineering Emmy Award — 360 Degree Consumer Video Capture, Editing and Presentation Technologies",
+          "venue": "YouTube / Google",
+          "url": "https://blog.youtube/news-and-events/youtube-wins-9th-technical-emmy/"
+        }
+      ],
       "publications": [
         {
           "title": "Live head avatar using a single camera",
