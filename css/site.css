@@ -241,6 +241,16 @@ main {
   margin: 0 0 0.85rem;
 }
 
+.hero-body p a {
+  color: inherit;
+  text-decoration-color: var(--border-strong);
+}
+
+.hero-body p a:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
 .hero-photo {
   width: 188px;
   aspect-ratio: 4 / 5;
