@@ -651,9 +651,10 @@
       }
       .ribbon {
         fill: none;
-        stroke-width: 0.95;
+        stroke-width: 1.15;
         stroke-linecap: round;
         stroke-linejoin: round;
+        shape-rendering: geometricPrecision;
       }
     `;
 
@@ -668,8 +669,7 @@
         style.textContent = WAVE_STYLES;
 
         const svg = svgEl("svg", {
-          "aria-hidden": "true",
-          preserveAspectRatio: "none"
+          "aria-hidden": "true"
         });
         const hairline = svgEl("line", { class: "hairline", x1: "0", y1: "16", x2: "600", y2: "16" });
         svg.appendChild(hairline);
@@ -717,8 +717,8 @@
           }
           // Very slow wall-clock drift so the divider stays calm and continuous across pages
           const phase = reduced ? 0 : ((Date.now() * 0.001) * 0.18 + extraPhase) % (Math.PI * 200);
-          const steps = Math.min(110, Math.max(64, Math.floor(width / 8)));
-          const alpha = (0.18 + hoverEnergy * 0.34).toFixed(3);
+          const steps = Math.min(140, Math.max(84, Math.floor(width / 6)));
+          const alpha = (0.17 + hoverEnergy * 0.34).toFixed(3);
           const sat = 0.28 + hoverEnergy * 0.62;
           const isDark = detectTheme() === "dark";
           const gray = isDark ? 124 : 142;
@@ -729,18 +729,26 @@
             const cr = Math.round(gray + (c[0] - gray) * sat);
             const cg = Math.round(gray + (c[1] - gray) * sat);
             const cb = Math.round(gray + (c[2] - gray) * sat);
-            const pts = new Array(steps + 1);
+            const xs = new Array(steps + 1);
+            const ys = new Array(steps + 1);
             for (let i = 0; i <= steps; i++) {
               const u = i / steps;
-              const x = u * width;
               const edge = Math.sin(u * Math.PI);
               const focus = Math.exp(-Math.pow((u - hoverX) * 4.8, 2));
               const spread = (1.1 + hoverEnergy * 2.1 * focus) * edge;
               const wave = (1.2 + hoverEnergy * 2.8 * focus) * edge * Math.sin(u * 10 + phase);
-              const y = mid + wave + lane * spread;
-              pts[i] = `${i === 0 ? "M" : "L"}${x.toFixed(1)},${y.toFixed(2)}`;
+              xs[i] = u * width;
+              ys[i] = mid + wave + lane * spread;
             }
-            ribbons[b].setAttribute("d", pts.join(""));
+            // Smooth C1 quadratic midpoint spline (zero polygonal kinks on steep hover curves)
+            let d = `M${xs[0].toFixed(2)},${ys[0].toFixed(2)}`;
+            for (let i = 1; i < steps; i++) {
+              const mx = ((xs[i] + xs[i + 1]) * 0.5).toFixed(2);
+              const my = ((ys[i] + ys[i + 1]) * 0.5).toFixed(2);
+              d += ` Q${xs[i].toFixed(2)},${ys[i].toFixed(2)} ${mx},${my}`;
+            }
+            d += ` L${xs[steps].toFixed(2)},${ys[steps].toFixed(2)}`;
+            ribbons[b].setAttribute("d", d);
             ribbons[b].setAttribute("stroke", `rgb(${cr},${cg},${cb})`);
             ribbons[b].setAttribute("opacity", alpha);
           }
