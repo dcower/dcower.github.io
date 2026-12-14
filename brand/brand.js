@@ -31,19 +31,15 @@
       gap: 0.5rem;
       min-width: 0;
     }
-    a {
+    a, a:visited, a:active, a:focus, a:hover {
       color: var(--dc-text);
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 0.55rem;
       -webkit-tap-highlight-color: transparent;
-      transition: color 0.14s ease;
     }
     @media (hover: hover) and (pointer: fine) {
-      a:hover {
-        color: var(--dc-accent);
-      }
       .sub:hover {
         color: var(--dc-text);
       }
