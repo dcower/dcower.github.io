@@ -41,11 +41,12 @@
     });
   }
 
-  // 2b. Quiet interactive harmonic / oscilloscope hairline divider on Home
+  // 2b. Quiet interactive 5-ribbon parallel vector wave divider on Home
   const canvas = document.getElementById("signal-divider");
   if (canvas && canvas.getContext) {
     const ctx = canvas.getContext("2d");
     const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const COLOR_VARS = ["--c-red", "--c-orange", "--c-yellow", "--c-green", "--c-blue"];
     let phase = 0;
     let hoverX = 0.5;
     let hoverEnergy = 0;
@@ -68,7 +69,7 @@
 
       const style = getComputedStyle(document.documentElement);
       const borderCol = style.getPropertyValue("--border").trim() || "#292825";
-      const accentCol = style.getPropertyValue("--accent").trim() || "#e5a952";
+      const colors = COLOR_VARS.map((v) => style.getPropertyValue(v).trim());
 
       // Subtle base hairline
       ctx.strokeStyle = borderCol;
@@ -78,33 +79,34 @@
       ctx.lineTo(w, mid);
       ctx.stroke();
 
-      // Quiet modulated harmonic wave (strongest near pointer on hover)
+      // 5 tightly stacked parallel vector ribbons matching the logo mark
       hoverEnergy += (targetEnergy - hoverEnergy) * 0.08;
-      const baseAmp = 2.2 + hoverEnergy * 7.5;
-      ctx.strokeStyle = accentCol;
-      ctx.globalAlpha = 0.28 + hoverEnergy * 0.45;
+      const steps = Math.min(240, Math.max(120, Math.floor(w / 3)));
       ctx.lineWidth = 1.25;
-      ctx.beginPath();
-      const steps = Math.min(260, Math.max(120, Math.floor(w / 3)));
-      for (let i = 0; i <= steps; i++) {
-        const u = i / steps;
-        const x = u * w;
-        const edgeFade = Math.sin(u * Math.PI);
-        const focus = Math.exp(-Math.pow((u - hoverX) * 5.2, 2));
-        const amp = baseAmp * edgeFade * (0.25 + 0.75 * focus);
-        const y =
-          mid +
-          amp *
-            (0.65 * Math.sin(u * 26 + phase) +
-              0.35 * Math.sin(u * 53 - phase * 1.6));
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
+      ctx.lineCap = "round";
+
+      for (let b = 0; b < 5; b++) {
+        const lane = b - 2;
+        ctx.strokeStyle = colors[b];
+        ctx.globalAlpha = 0.52 + hoverEnergy * 0.36;
+        ctx.beginPath();
+        for (let i = 0; i <= steps; i++) {
+          const u = i / steps;
+          const x = u * w;
+          const edge = Math.sin(u * Math.PI);
+          const focus = Math.exp(-Math.pow((u - hoverX) * 4.8, 2));
+          const spread = (2.1 + hoverEnergy * 3.4 * focus) * edge;
+          const wave = (2.8 + hoverEnergy * 4.5 * focus) * edge * Math.sin(u * 14 + phase);
+          const y = mid + wave + lane * spread;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
       }
-      ctx.stroke();
       ctx.globalAlpha = 1;
 
       if (!reduced) {
-        phase += 0.018 + hoverEnergy * 0.035;
+        phase += 0.016 + hoverEnergy * 0.028;
         requestAnimationFrame(draw);
       }
     };

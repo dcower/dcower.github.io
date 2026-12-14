@@ -19,6 +19,7 @@
 (function(){try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
 </script>
   <link rel="stylesheet" href="/css/site.css">
+  <script src="/brand/brand.js" defer></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -36,7 +37,7 @@
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="site-brand" href="/">Dillon Cower</a>
+      <dc-brand href="/" label="Dillon Cower"><a class="site-brand" href="/">Dillon Cower</a></dc-brand>
       <nav class="site-nav" aria-label="Primary">
         <a href="/">Home</a>
           <a href="/experience/">Experience</a>
@@ -56,10 +57,10 @@
       </header>
 
       <div class="filter-bar" role="group" aria-label="Filter projects by category">
-        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All (29)</button>
-        <button type="button" class="filter-btn" data-filter="graphics-audio" aria-pressed="false">Graphics &amp; Audio</button>
-        <button type="button" class="filter-btn" data-filter="ml-systems" aria-pressed="false">ML &amp; Systems</button>
-        <button type="button" class="filter-btn" data-filter="retro-games" aria-pressed="false">Retro &amp; Games</button>
+        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true"><span class="led" aria-hidden="true"></span>All (29)</button>
+        <button type="button" class="filter-btn" data-filter="graphics-audio" aria-pressed="false"><span class="led" aria-hidden="true"></span>Graphics &amp; Audio</button>
+        <button type="button" class="filter-btn" data-filter="ml-systems" aria-pressed="false"><span class="led" aria-hidden="true"></span>ML &amp; Systems</button>
+        <button type="button" class="filter-btn" data-filter="retro-games" aria-pressed="false"><span class="led" aria-hidden="true"></span>Retro &amp; Games</button>
       </div>
 
       <section class="project-list" data-filter-section aria-label="Recent and industry work">

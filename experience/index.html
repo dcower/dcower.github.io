@@ -19,6 +19,7 @@
 (function(){try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
 </script>
   <link rel="stylesheet" href="/css/site.css">
+  <script src="/brand/brand.js" defer></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -36,7 +37,7 @@
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="site-brand" href="/">Dillon Cower</a>
+      <dc-brand href="/" label="Dillon Cower"><a class="site-brand" href="/">Dillon Cower</a></dc-brand>
       <nav class="site-nav" aria-label="Primary">
         <a href="/">Home</a>
           <a href="/experience/" class="active" aria-current="page">Experience</a>

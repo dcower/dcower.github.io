@@ -245,6 +245,7 @@ def render_shell(
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
   {THEME_INIT_SCRIPT}
   <link rel="stylesheet" href="/css/site.css">
+  <script src="/brand/brand.js" defer></script>
   <script type="application/ld+json">
 {ld_str}
   </script>
@@ -252,7 +253,7 @@ def render_shell(
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="site-brand" href="/">{esc(bio['name'])}</a>
+      <dc-brand href="/" label="{esc(bio['name'])}"><a class="site-brand" href="/">{esc(bio['name'])}</a></dc-brand>
       <nav class="site-nav" aria-label="Primary">
         {nav_html}
         <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme" title="Toggle light/dark mode">
@@ -501,10 +502,10 @@ def build_projects(bio: dict, projects: list[dict]) -> str:
       </header>
 
       <div class="filter-bar" role="group" aria-label="Filter projects by category">
-        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All ({len(visible_projects)})</button>
-        <button type="button" class="filter-btn" data-filter="graphics-audio" aria-pressed="false">Graphics &amp; Audio</button>
-        <button type="button" class="filter-btn" data-filter="ml-systems" aria-pressed="false">ML &amp; Systems</button>
-        <button type="button" class="filter-btn" data-filter="retro-games" aria-pressed="false">Retro &amp; Games</button>
+        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true"><span class="led" aria-hidden="true"></span>All ({len(visible_projects)})</button>
+        <button type="button" class="filter-btn" data-filter="graphics-audio" aria-pressed="false"><span class="led" aria-hidden="true"></span>Graphics &amp; Audio</button>
+        <button type="button" class="filter-btn" data-filter="ml-systems" aria-pressed="false"><span class="led" aria-hidden="true"></span>ML &amp; Systems</button>
+        <button type="button" class="filter-btn" data-filter="retro-games" aria-pressed="false"><span class="led" aria-hidden="true"></span>Retro &amp; Games</button>
       </div>
 
       <section class="project-list" data-filter-section aria-label="Recent and industry work">{recent_html}

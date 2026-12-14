@@ -1,6 +1,13 @@
 /* dcower.com — Technical Editorial Stylesheet */
 
 :root {
+  --c-red: #cf4a3e;
+  --c-orange: #de8336;
+  --c-yellow: #d9ae44;
+  --c-green: #389378;
+  --c-blue: #3b71c4;
+  --led: #cf4a3e;
+
   --bg: #faf9f6;
   --bg-subtle: #f2f0eb;
   --text: #161614;
@@ -32,6 +39,7 @@
   --border-strong: #3d3b36;
   --accent: #e5a952;
   --accent-hover: #f3c47a;
+  --led: #e5a952;
   --tag-bg: #1e1e1c;
   --tag-text: #a9a59b;
   --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.3);
@@ -119,7 +127,7 @@ img, video {
   font-family: var(--font-serif);
   font-size: 1.25rem;
   font-weight: 500;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   color: var(--text);
   text-decoration: none;
 }
@@ -210,14 +218,14 @@ main {
   padding-bottom: 1.75rem;
 }
 
-/* Subtle Interactive Wave / SDF Contour Divider on Home */
+/* Subtle Interactive 5-Ribbon Vector Divider on Home */
 .signal-divider {
   width: 100%;
-  height: 36px;
+  height: 44px;
   display: block;
-  margin: 0.25rem 0 0;
+  margin: 0.15rem 0 0;
   cursor: crosshair;
-  opacity: 0.9;
+  touch-action: pan-y;
 }
 
 .hero h1 {
@@ -342,6 +350,9 @@ main {
 
 .filter-btn {
   appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
   font-family: var(--font-mono);
   font-size: 0.78rem;
   padding: 0.35rem 0.75rem;
@@ -353,15 +364,28 @@ main {
   transition: all 0.12s ease;
 }
 
+.filter-btn .led {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border-strong);
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+
 .filter-btn:hover {
   color: var(--text);
   border-color: var(--border-strong);
 }
 
 .filter-btn.active {
-  background: var(--text);
-  color: var(--bg);
-  border-color: var(--text);
+  background: var(--bg-subtle);
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.filter-btn.active .led {
+  background: var(--led);
+  box-shadow: 0 0 7px color-mix(in srgb, var(--led) 75%, transparent);
 }
 
 /* Project Rows (Jon Barron–inspired horizontal editorial layout) */
