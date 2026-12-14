@@ -1,35 +1,52 @@
 /**
  * dcower.com shared Brand Kit (<dc-brand> Web Component)
  *
+ * Pure-vector tapered 5-band rainbow fan (flat bottom baseline) with Vectrex
+ * electron-beam trace, subtle 6.4s traveling beam glint, VHS RGB chroma fringe,
+ * gentle chroma breathe, and synced 5-band rainbow prism sheen.
+ *
  * Usage on any dcower.com/* page:
  *   <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
  *   <script src="/brand/brand.js" defer></script>
- *   <dc-brand sub="Anachronistic Computing" sub-href="./"><a href="/">Dillon Cower</a></dc-brand>
+ *   <dc-brand sub="Anachronisms" sub-href="./"><a href="/">Dillon Cower</a></dc-brand>
  */
 (function () {
   if (typeof customElements === "undefined" || customElements.get("dc-brand")) return;
+
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const RIBBON_COLORS = ["#e0483d", "#f08a2b", "#eab93c", "#34a886", "#3b7be0"];
+  const FAN_PATHS = [
+    "M3,24.3 C12,24.3 16,4.5 39,4.5",
+    "M3,24.3 C14,24.3 18,9.2 39,9.2",
+    "M3,24.3 C16,24.3 20,14.0 39,14.0",
+    "M3,24.3 C18,24.3 22,18.8 39,18.8",
+    "M3,24.3 C20,24.3 24,23.5 39,23.5"
+  ];
 
   const STYLES = `
     :host {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      --dc-red: #cf4a3e;
-      --dc-orange: #de8336;
-      --dc-yellow: #d9ae44;
-      --dc-green: #389378;
-      --dc-blue: #3b71c4;
+      --dc-red: #e0483d;
+      --dc-orange: #f08a2b;
+      --dc-yellow: #eab93c;
+      --dc-green: #34a886;
+      --dc-blue: #3b7be0;
       --dc-serif: var(--font-serif, "Newsreader", Georgia, "Times New Roman", serif);
       --dc-mono: var(--font-mono, "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace);
       --dc-text: var(--text, currentColor);
       --dc-muted: var(--text-muted, rgba(140, 136, 126, 0.9));
-      --dc-accent: var(--accent, #e5a952);
     }
     .root {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
       min-width: 0;
+      --rest-b: 0.28;
+    }
+    .root[data-theme="dark"] {
+      --rest-b: 0.46;
     }
     a, a:visited, a:active, a:focus, a:hover {
       color: var(--dc-text);
@@ -45,26 +62,154 @@
       }
     }
     .mark {
-      width: 28px;
-      height: 22px;
+      width: 34px;
+      height: 24px;
       display: block;
       flex-shrink: 0;
-      opacity: 0.92;
+      overflow: visible;
     }
-    .mark path {
-      stroke-width: 2;
-      stroke-dasharray: 64;
-      stroke-dashoffset: 0;
+    .beam-guide {
+      fill: none;
+      stroke: none;
+      visibility: hidden;
     }
-    .name {
+    .beam-pulse-outer {
+      fill: none;
+      stroke: #fffcf0;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      opacity: 0;
+    }
+    .beam-pulse-core {
+      fill: none;
+      stroke: #ffffff;
+      stroke-width: 1.35;
+      stroke-linecap: round;
+      opacity: 0;
+    }
+
+    /* Chroma Wordmark Stack */
+    .word-stack {
+      position: relative;
+      display: inline-block;
       font-family: var(--dc-serif);
       font-size: 1.25rem;
       font-weight: 500;
       letter-spacing: -0.015em;
       line-height: 1.15;
       white-space: nowrap;
-      display: inline-block;
     }
+    .word-main {
+      position: relative;
+      display: inline-block;
+      z-index: 3;
+    }
+    .word-ch {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      user-select: none;
+      opacity: var(--rest-b);
+    }
+    .ch-r {
+      color: var(--dc-red);
+      z-index: 1;
+      transform: translate(-1.25px, -0.25px);
+    }
+    .ch-b {
+      color: var(--dc-blue);
+      z-index: 1;
+      transform: translate(1.25px, 0.25px);
+    }
+    .word-sheen {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      user-select: none;
+      opacity: 0;
+      color: transparent;
+      -webkit-background-clip: text;
+      background-clip: text;
+      background-size: 300% 100%;
+      background-position: 100% 0;
+      background-image: linear-gradient(
+        105deg,
+        transparent 32%,
+        rgba(224, 72, 61, 0.42) 42%,
+        rgba(240, 138, 43, 0.46) 46%,
+        rgba(234, 185, 60, 0.50) 50%,
+        rgba(52, 168, 134, 0.46) 54%,
+        rgba(59, 123, 224, 0.42) 58%,
+        transparent 68%
+      );
+    }
+    .root[data-theme="dark"] .word-sheen {
+      filter: drop-shadow(0 0 3px rgba(255, 244, 210, 0.16));
+    }
+
+    /* Full intro animation (first arrival per session or tap-to-replay on current route) */
+    .root.play-full .word-main {
+      clip-path: inset(0 100% 0 0);
+      animation: dcQuietWipe 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.28s forwards;
+    }
+    .root.play-full .ch-r {
+      clip-path: inset(0 100% 0 0);
+      animation:
+        dcFringeR 1.12s cubic-bezier(0.22, 1, 0.36, 1) 0.22s forwards,
+        dcBreatheR 7.6s ease-in-out 1.6s infinite;
+    }
+    .root.play-full .ch-b {
+      clip-path: inset(0 100% 0 0);
+      animation:
+        dcFringeB 1.12s cubic-bezier(0.22, 1, 0.36, 1) 0.30s forwards,
+        dcBreatheB 7.6s ease-in-out 1.75s infinite;
+    }
+    .root.play-full .word-sheen {
+      animation: dcPrismSheen 6.4s ease-in-out 2.0s infinite;
+    }
+
+    /* Idle state (subsequent pages in same session — no re-wipe, gentle idle shimmer) */
+    .root.play-idle .ch-r {
+      animation: dcBreatheR 7.6s ease-in-out 0.6s infinite;
+    }
+    .root.play-idle .ch-b {
+      animation: dcBreatheB 7.6s ease-in-out 0.75s infinite;
+    }
+    .root.play-idle .word-sheen {
+      animation: dcPrismSheen 6.4s ease-in-out 1.4s infinite;
+    }
+
+    @keyframes dcQuietWipe {
+      from { clip-path: inset(0 100% 0 0); }
+      to   { clip-path: inset(0 0% 0 0); }
+    }
+    @keyframes dcFringeR {
+      0%   { clip-path: inset(0 100% 0 0); opacity: 0.85; transform: translate(-3.8px, -0.6px); }
+      64%  { clip-path: inset(0 0% 0 0);   opacity: 0.62; transform: translate(-1.8px, -0.3px); }
+      100% { clip-path: inset(0 0% 0 0);   opacity: var(--rest-b); transform: translate(-1.25px, -0.25px); }
+    }
+    @keyframes dcFringeB {
+      0%   { clip-path: inset(0 100% 0 0); opacity: 0.85; transform: translate(3.8px, 0.6px); }
+      64%  { clip-path: inset(0 0% 0 0);   opacity: 0.62; transform: translate(1.8px, 0.3px); }
+      100% { clip-path: inset(0 0% 0 0);   opacity: var(--rest-b); transform: translate(1.25px, 0.25px); }
+    }
+    @keyframes dcBreatheR {
+      0%, 100% { opacity: var(--rest-b); transform: translate(-1.25px, -0.25px); }
+      50%      { opacity: calc(var(--rest-b) * 1.18); transform: translate(-1.55px, -0.3px); }
+    }
+    @keyframes dcBreatheB {
+      0%, 100% { opacity: var(--rest-b); transform: translate(1.25px, 0.25px); }
+      50%      { opacity: calc(var(--rest-b) * 1.18); transform: translate(1.55px, 0.3px); }
+    }
+    @keyframes dcPrismSheen {
+      0%, 14%  { opacity: 0; background-position: 100% 0; }
+      24%      { opacity: 0.72; }
+      46%      { opacity: 0.72; }
+      58%      { opacity: 0; background-position: 0% 0; }
+      100%     { opacity: 0; background-position: 0% 0; }
+    }
+
     .sep {
       font-family: var(--dc-mono);
       font-size: 0.85rem;
@@ -82,73 +227,107 @@
       text-overflow: ellipsis;
     }
 
-    /* Full Quiet Wipe (initial arrival per session, or tap when already on current route) */
-    .root.play-full .mark path {
-      stroke-dashoffset: 64;
-      animation: dcVecDraw 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    .root.play-full .name {
-      clip-path: inset(0 100% 0 0);
-      animation: dcQuietWipe 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards;
-    }
-
-    /* Subtle hover re-trace (mark only — calm, zero text jump) */
-    .root.play-mark .mark path {
-      stroke-dashoffset: 64;
-      animation: dcVecDraw 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    .root.play-full .mark path:nth-child(1),
-    .root.play-mark .mark path:nth-child(1) { animation-delay: 0.00s; }
-    .root.play-full .mark path:nth-child(2),
-    .root.play-mark .mark path:nth-child(2) { animation-delay: 0.045s; }
-    .root.play-full .mark path:nth-child(3),
-    .root.play-mark .mark path:nth-child(3) { animation-delay: 0.09s; }
-    .root.play-full .mark path:nth-child(4),
-    .root.play-mark .mark path:nth-child(4) { animation-delay: 0.135s; }
-    .root.play-full .mark path:nth-child(5),
-    .root.play-mark .mark path:nth-child(5) { animation-delay: 0.18s; }
-
-    @keyframes dcVecDraw {
-      to { stroke-dashoffset: 0; }
-    }
-    @keyframes dcQuietWipe {
-      from { clip-path: inset(0 100% 0 0); }
-      to   { clip-path: inset(0 0% 0 0); }
-    }
-
     @media (prefers-reduced-motion: reduce) {
-      .root.play-full .mark path,
-      .root.play-mark .mark path {
-        animation: none !important;
-        stroke-dashoffset: 0 !important;
-      }
-      .root.play-full .name {
+      .root .word-main,
+      .root .ch-r,
+      .root .ch-b,
+      .root .word-sheen {
         animation: none !important;
         clip-path: none !important;
+      }
+      .root .word-sheen {
+        opacity: 0 !important;
       }
     }
   `;
 
-  const MARK_SVG =
-    '<svg class="mark" viewBox="0 0 36 28" fill="none" aria-hidden="true">' +
-    '<path d="M2 24 C10 24 14 4 34 4" stroke="var(--dc-red)" stroke-linecap="round"/>' +
-    '<path d="M2 24 C12 24 16 9 34 9" stroke="var(--dc-orange)" stroke-linecap="round"/>' +
-    '<path d="M2 24 C14 24 18 14 34 14" stroke="var(--dc-yellow)" stroke-linecap="round"/>' +
-    '<path d="M2 24 C16 24 20 19 34 19" stroke="var(--dc-green)" stroke-linecap="round"/>' +
-    '<path d="M2 24 C18 24 22 24 34 24" stroke="var(--dc-blue)" stroke-linecap="round"/>' +
-    "</svg>";
+  function svgEl(tag, attrs) {
+    const el = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+    return el;
+  }
+
+  function easeOutCubic(x) {
+    const c = Math.max(0, Math.min(1, x));
+    return 1 - Math.pow(1 - c, 3);
+  }
 
   function normalizePath(p) {
     return (p || "/").replace(/index\.html$/, "").replace(/\/+$/, "") || "/";
   }
+
+  function detectTheme() {
+    const attr = document.documentElement.getAttribute("data-theme");
+    if (attr === "dark" || attr === "light") return attr;
+    if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      return "dark";
+    }
+    return "light";
+  }
+
+  // Builds a pure-vector tapered ribbon polygon from t=0 to t=progress.
+  // For the bottom blue band (flatBottom=true), keeps the bottom edge dead-flat horizontal.
+  function buildTaperPath(pathEl, totalLen, progress, halfMax, flatBottom) {
+    if (progress <= 0.005) return "";
+    const steps = Math.max(10, Math.round(34 * progress));
+    const top = [];
+    const bot = [];
+    const baseline = 23.5 + halfMax;
+    const eps = Math.max(0.15, totalLen * 0.004);
+
+    for (let i = 0; i <= steps; i++) {
+      const t = (i / steps) * progress;
+      const hw = 0.14 + (halfMax - 0.14) * Math.pow(t, 0.72);
+      if (flatBottom) {
+        const x = 3 + (39 - 3) * t;
+        top.push(`${x.toFixed(2)},${(baseline - 2 * hw).toFixed(2)}`);
+        bot.push(`${x.toFixed(2)},${baseline.toFixed(2)}`);
+      } else {
+        const d = t * totalLen;
+        const pt = pathEl.getPointAtLength(d);
+        const p0 = pathEl.getPointAtLength(Math.max(0, d - eps));
+        const p1 = pathEl.getPointAtLength(Math.min(totalLen, d + eps));
+        const dx = p1.x - p0.x;
+        const dy = p1.y - p0.y;
+        const mag = Math.hypot(dx, dy) || 1;
+        const nx = -dy / mag;
+        const ny = dx / mag;
+        top.push(`${(pt.x + nx * hw).toFixed(2)},${(pt.y + ny * hw).toFixed(2)}`);
+        bot.push(`${(pt.x - nx * hw).toFixed(2)},${(pt.y - ny * hw).toFixed(2)}`);
+      }
+    }
+
+    const endHw = 0.14 + (halfMax - 0.14) * Math.pow(progress, 0.72);
+    let tipX;
+    let tipY;
+    if (flatBottom) {
+      const ex = 3 + (39 - 3) * progress;
+      tipX = (ex + endHw * 0.95).toFixed(2);
+      tipY = (baseline - endHw).toFixed(2);
+    } else {
+      const d = progress * totalLen;
+      const end = pathEl.getPointAtLength(d);
+      const p0 = pathEl.getPointAtLength(Math.max(0, d - eps));
+      const dx = end.x - p0.x;
+      const dy = end.y - p0.y;
+      const mag = Math.hypot(dx, dy) || 1;
+      tipX = (end.x + (dx / mag) * endHw * 0.95).toFixed(2);
+      tipY = (end.y + (dy / mag) * endHw * 0.95).toFixed(2);
+    }
+    bot.reverse();
+    return `M${top[0]} L${top.slice(1).join(" L")} Q${tipX},${tipY} ${bot[0]} L${bot.slice(1).join(" L")} Z`;
+  }
+
+  let instanceCounter = 0;
 
   class DcBrand extends HTMLElement {
     connectedCallback() {
       if (this._rendered) return;
       this._rendered = true;
       this._lastHover = 0;
+      this._rafId = null;
 
+      const uid = ++instanceCounter;
       const href = this.getAttribute("href") || "/";
       const label = this.getAttribute("label") || "Dillon Cower";
       const sub = this.getAttribute("sub") || "";
@@ -160,11 +339,90 @@
 
       const root = document.createElement("span");
       root.className = "root";
+      root.setAttribute("data-theme", detectTheme());
+      this._root = root;
 
       const mainLink = document.createElement("a");
       mainLink.href = href;
-      mainLink.innerHTML = MARK_SVG + '<span class="name"></span>';
-      mainLink.querySelector(".name").textContent = label;
+
+      // Build crisp resolution-independent SVG fan mark
+      const svg = svgEl("svg", {
+        class: "mark",
+        viewBox: "0 0 42 28",
+        "aria-hidden": "true"
+      });
+      const gidDark = `dc-dot-dark-${uid}`;
+      const gidLight = `dc-dot-light-${uid}`;
+      const defs = svgEl("defs", {});
+
+      const gDark = svgEl("radialGradient", { id: gidDark });
+      gDark.appendChild(svgEl("stop", { offset: "0%", "stop-color": "#ffffff", "stop-opacity": "1" }));
+      gDark.appendChild(svgEl("stop", { offset: "45%", "stop-color": "#fff4d2", "stop-opacity": "0.75" }));
+      gDark.appendChild(svgEl("stop", { offset: "100%", "stop-color": "#ffffff", "stop-opacity": "0" }));
+
+      const gLight = svgEl("radialGradient", { id: gidLight });
+      gLight.appendChild(svgEl("stop", { offset: "0%", "stop-color": "#181715", "stop-opacity": "1" }));
+      gLight.appendChild(svgEl("stop", { offset: "45%", "stop-color": "#e0483d", "stop-opacity": "0.45" }));
+      gLight.appendChild(svgEl("stop", { offset: "100%", "stop-color": "#e0483d", "stop-opacity": "0" }));
+
+      defs.appendChild(gDark);
+      defs.appendChild(gLight);
+      svg.appendChild(defs);
+
+      const strokesGroup = svgEl("g", {});
+      const dotsGroup = svgEl("g", {});
+      svg.appendChild(strokesGroup);
+      svg.appendChild(dotsGroup);
+
+      const bands = FAN_PATHS.map((d, b) => {
+        const color = RIBBON_COLORS[b];
+        const guide = svgEl("path", { d, class: "beam-guide" });
+        const taperGlow = svgEl("path", { d: "", fill: color, opacity: "0.16" });
+        const taperFill = svgEl("path", { d: "", fill: color, opacity: "0.92" });
+        const pulseOuter = svgEl("path", { d, class: "beam-pulse-outer" });
+        const pulseCore = svgEl("path", { d, class: "beam-pulse-core" });
+        const dot = svgEl("circle", { r: "3.4", cx: "3", cy: "24.3", fill: `url(#${gidDark})`, opacity: "0" });
+
+        strokesGroup.appendChild(guide);
+        strokesGroup.appendChild(taperGlow);
+        strokesGroup.appendChild(taperFill);
+        strokesGroup.appendChild(pulseOuter);
+        strokesGroup.appendChild(pulseCore);
+        dotsGroup.appendChild(dot);
+
+        return { guide, taperGlow, taperFill, pulseOuter, pulseCore, dot, len: 0, lastP: -1 };
+      });
+
+      // Build chroma wordmark stack
+      const wordStack = document.createElement("span");
+      wordStack.className = "word-stack";
+
+      const chB = document.createElement("span");
+      chB.className = "word-ch ch-b";
+      chB.setAttribute("aria-hidden", "true");
+      chB.textContent = label;
+
+      const chR = document.createElement("span");
+      chR.className = "word-ch ch-r";
+      chR.setAttribute("aria-hidden", "true");
+      chR.textContent = label;
+
+      const wordMain = document.createElement("span");
+      wordMain.className = "word-main";
+      wordMain.textContent = label;
+
+      const wordSheen = document.createElement("span");
+      wordSheen.className = "word-sheen";
+      wordSheen.setAttribute("aria-hidden", "true");
+      wordSheen.textContent = label;
+
+      wordStack.appendChild(chB);
+      wordStack.appendChild(chR);
+      wordStack.appendChild(wordMain);
+      wordStack.appendChild(wordSheen);
+
+      mainLink.appendChild(svg);
+      mainLink.appendChild(wordStack);
       root.appendChild(mainLink);
 
       if (sub) {
@@ -191,32 +449,159 @@
       shadow.appendChild(style);
       shadow.appendChild(root);
 
-      const trigger = (cls) => {
-        root.classList.remove("play-full", "play-mark");
-        void root.offsetWidth;
-        root.classList.add(cls);
+      // Measure path lengths now that SVG is mounted in Shadow DOM
+      bands.forEach((band) => {
+        band.len = band.guide.getTotalLength();
+      });
+
+      const reducedMotion =
+        window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const renderFrame = (now) => {
+        const isDark = root.getAttribute("data-theme") === "dark";
+        const dotFill = `url(#${isDark ? gidDark : gidLight})`;
+        const elapsed = (now - this._animStart) / 1000;
+        const dur = 0.68;
+        const dotFade = 0.18;
+
+        for (let b = 0; b < 5; b++) {
+          const band = bands[b];
+          const localT = elapsed - b * 0.045;
+          const p = easeOutCubic(localT / dur);
+
+          if (Math.abs(p - band.lastP) > 0.0005) {
+            band.lastP = p;
+            const isFlat = b === 4;
+            band.taperFill.setAttribute("d", buildTaperPath(band.guide, band.len, p, 0.96, isFlat));
+            band.taperGlow.setAttribute("d", buildTaperPath(band.guide, band.len, p, 1.55, isFlat));
+          }
+          band.taperGlow.setAttribute("opacity", isDark ? "0.16" : "0");
+          band.taperFill.setAttribute("opacity", isDark ? "0.92" : "0.88");
+
+          if (localT > 0 && localT < dur + dotFade) {
+            const pt = band.guide.getPointAtLength(p * band.len);
+            const dotAlpha = localT <= dur ? 1 : 1 - (localT - dur) / dotFade;
+            band.dot.setAttribute("cx", pt.x.toFixed(2));
+            band.dot.setAttribute("cy", pt.y.toFixed(2));
+            band.dot.setAttribute("fill", dotFill);
+            band.dot.setAttribute("opacity", Math.max(0, dotAlpha).toFixed(3));
+          } else {
+            band.dot.setAttribute("opacity", "0");
+          }
+
+          // Slow, subtle ongoing traveling glint along each finished beam
+          const afterIntro = localT - (dur + dotFade);
+          if (afterIntro > 0 && !reducedMotion) {
+            const rampIn = Math.min(1, afterIntro / 1.1);
+            const basePeak = isDark ? 0.32 : 0.42;
+            const period = 6.4;
+            const sweepDur = 2.5;
+            const tInCycle = (afterIntro + b * 0.16) % period;
+
+            if (tInCycle < sweepDur) {
+              const u = tInCycle / sweepDur;
+              const env = Math.sin(Math.PI * u) * rampIn;
+              const outerLen = band.len * 0.24;
+              const coreLen = band.len * 0.12;
+              const pos = u * band.len;
+
+              band.pulseOuter.style.strokeDasharray = `${outerLen} ${band.len * 2}`;
+              band.pulseOuter.style.strokeDashoffset = `${-(pos - outerLen * 0.5)}`;
+              band.pulseOuter.style.opacity = (env * basePeak * 0.48).toFixed(3);
+
+              band.pulseCore.style.strokeDasharray = `${coreLen} ${band.len * 2}`;
+              band.pulseCore.style.strokeDashoffset = `${-(pos - coreLen * 0.5)}`;
+              band.pulseCore.style.opacity = (env * basePeak).toFixed(3);
+            } else {
+              band.pulseOuter.style.opacity = "0";
+              band.pulseCore.style.opacity = "0";
+            }
+          } else {
+            band.pulseOuter.style.opacity = "0";
+            band.pulseCore.style.opacity = "0";
+          }
+        }
+
+        if (!reducedMotion && !document.hidden) {
+          this._rafId = requestAnimationFrame(renderFrame);
+        } else {
+          this._rafId = null;
+        }
       };
 
-      // Play full Quiet Wipe once per browser session on first visit
-      try {
-        if (!sessionStorage.getItem("dc-logo-played")) {
-          trigger("play-full");
-          sessionStorage.setItem("dc-logo-played", "1");
+      const startLoop = (offsetMs) => {
+        if (this._rafId) cancelAnimationFrame(this._rafId);
+        this._animStart = performance.now() - (offsetMs || 0);
+        if (reducedMotion) {
+          this._animStart = performance.now() - 5000;
+          renderFrame(performance.now());
+          return;
         }
-      } catch (_) {
-        trigger("play-full");
+        this._rafId = requestAnimationFrame(renderFrame);
+      };
+
+      const playFull = () => {
+        root.classList.remove("play-full", "play-idle");
+        void root.offsetWidth;
+        root.classList.add("play-full");
+        bands.forEach((b) => { b.lastP = -1; });
+        startLoop(0);
+      };
+
+      const playIdle = () => {
+        root.classList.remove("play-full", "play-idle");
+        root.classList.add("play-idle");
+        // Skip intro trace, enter calm idle glint immediately
+        startLoop(2400);
+      };
+
+      const replayBeamsOnly = () => {
+        if (reducedMotion) return;
+        bands.forEach((b) => { b.lastP = -1; });
+        startLoop(0);
+      };
+
+      // Sync theme attribute on root when user toggles light/dark mode
+      this._themeObserver = new MutationObserver(() => {
+        root.setAttribute("data-theme", detectTheme());
+        if (reducedMotion) renderFrame(performance.now());
+      });
+      this._themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["data-theme"]
+      });
+
+      // Pause/resume animation loop when tab visibility changes
+      this._onVisibility = () => {
+        if (!document.hidden && !reducedMotion && !this._rafId) {
+          this._rafId = requestAnimationFrame(renderFrame);
+        }
+      };
+      document.addEventListener("visibilitychange", this._onVisibility);
+
+      // Play full intro once per browser session; idle shimmer on subsequent navigations
+      let alreadyPlayed = false;
+      try {
+        alreadyPlayed = Boolean(sessionStorage.getItem("dc-logo-played"));
+        if (!alreadyPlayed) sessionStorage.setItem("dc-logo-played", "1");
+      } catch (_) {}
+
+      if (alreadyPlayed && !reducedMotion) {
+        playIdle();
+      } else {
+        playFull();
       }
 
-      // Subtle hover re-trace on desktop (debounced so it never jitters)
+      // Subtle hover re-trace on desktop (beams only, debounced)
       mainLink.addEventListener("pointerenter", (e) => {
         if (e.pointerType !== "mouse") return;
         const now = Date.now();
-        if (now - this._lastHover < 900) return;
+        if (now - this._lastHover < 1200) return;
         this._lastHover = now;
-        trigger("play-mark");
+        replayBeamsOnly();
       });
 
-      // Tapping/clicking the brand when already on that page replays Quiet Wipe cleanly
+      // Tapping/clicking the brand when already on that page replays full animation cleanly
       mainLink.addEventListener("click", (e) => {
         try {
           const targetUrl = new URL(mainLink.href, window.location.href);
@@ -225,10 +610,16 @@
             normalizePath(targetUrl.pathname) === normalizePath(window.location.pathname)
           ) {
             e.preventDefault();
-            trigger("play-full");
+            playFull();
           }
         } catch (_) {}
       });
+    }
+
+    disconnectedCallback() {
+      if (this._rafId) cancelAnimationFrame(this._rafId);
+      if (this._themeObserver) this._themeObserver.disconnect();
+      if (this._onVisibility) document.removeEventListener("visibilitychange", this._onVisibility);
     }
   }
 

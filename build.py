@@ -239,13 +239,13 @@ def render_shell(
   <meta property="og:type" content="website">
   <meta property="og:url" content="{esc(canonical_url)}">
   <meta property="og:image" content="{esc(bio['url'].rstrip('/') + bio['photo'])}">
-  <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="/img/favicon.svg?v=2">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
   {THEME_INIT_SCRIPT}
   <link rel="stylesheet" href="/css/site.css">
-  <script src="/brand/brand.js?v=2" defer></script>
+  <script src="/brand/brand.js?v=3" defer></script>
   <script type="application/ld+json">
 {ld_str}
   </script>
