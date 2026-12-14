@@ -634,8 +634,8 @@
       :host {
         display: block;
         width: 100%;
-        height: 44px;
-        margin: 0.15rem 0 0;
+        height: 32px;
+        margin: 0.1rem 0 0;
         cursor: crosshair;
         touch-action: pan-y;
       }
@@ -651,7 +651,7 @@
       }
       .ribbon {
         fill: none;
-        stroke-width: 1.25;
+        stroke-width: 0.95;
         stroke-linecap: round;
         stroke-linejoin: round;
       }
@@ -671,11 +671,11 @@
           "aria-hidden": "true",
           preserveAspectRatio: "none"
         });
-        const hairline = svgEl("line", { class: "hairline", x1: "0", y1: "22", x2: "600", y2: "22" });
+        const hairline = svgEl("line", { class: "hairline", x1: "0", y1: "16", x2: "600", y2: "16" });
         svg.appendChild(hairline);
 
         const ribbons = RIBBON_COLORS.map((color) => {
-          const p = svgEl("path", { class: "ribbon", stroke: color, opacity: "0.56" });
+          const p = svgEl("path", { class: "ribbon", stroke: color, opacity: "0.24" });
           svg.appendChild(p);
           return p;
         });
@@ -687,7 +687,7 @@
           window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
         let width = 600;
-        const height = 44;
+        const height = 32;
         const mid = height / 2;
         let hoverX = 0.5;
         let hoverEnergy = 0;
@@ -706,12 +706,12 @@
         const render = () => {
           hoverEnergy += (targetEnergy - hoverEnergy) * 0.08;
           if (!reduced) {
-            extraPhase += hoverEnergy * 0.024;
+            extraPhase += hoverEnergy * 0.015;
           }
           // Wall-clock synced base phase so the wave stays continuous across page navigations
-          const phase = reduced ? 0 : ((Date.now() * 0.001) * 0.95 + extraPhase) % (Math.PI * 200);
+          const phase = reduced ? 0 : ((Date.now() * 0.001) * 0.48 + extraPhase) % (Math.PI * 200);
           const steps = Math.min(110, Math.max(64, Math.floor(width / 8)));
-          const alpha = (0.54 + hoverEnergy * 0.36).toFixed(3);
+          const alpha = (0.24 + hoverEnergy * 0.30).toFixed(3);
 
           for (let b = 0; b < 5; b++) {
             const lane = b - 2;
@@ -721,8 +721,8 @@
               const x = u * width;
               const edge = Math.sin(u * Math.PI);
               const focus = Math.exp(-Math.pow((u - hoverX) * 4.8, 2));
-              const spread = (2.1 + hoverEnergy * 3.4 * focus) * edge;
-              const wave = (2.8 + hoverEnergy * 4.5 * focus) * edge * Math.sin(u * 14 + phase);
+              const spread = (1.35 + hoverEnergy * 2.1 * focus) * edge;
+              const wave = (1.65 + hoverEnergy * 2.8 * focus) * edge * Math.sin(u * 12 + phase);
               const y = mid + wave + lane * spread;
               pts[i] = `${i === 0 ? "M" : "L"}${x.toFixed(1)},${y.toFixed(2)}`;
             }

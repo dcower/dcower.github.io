@@ -222,12 +222,12 @@ main {
 dc-wave {
   display: block;
   width: 100%;
-  height: 44px;
-  margin: 0.15rem 0 0;
+  height: 32px;
+  margin: 0.1rem 0 0;
 }
 
 .page-header + dc-wave {
-  margin: 0.15rem 0 1.75rem;
+  margin: 0.1rem 0 1.65rem;
 }
 
 .hero h1 {
