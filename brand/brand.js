@@ -40,8 +40,13 @@
       -webkit-tap-highlight-color: transparent;
       transition: color 0.14s ease;
     }
-    a:hover {
-      color: var(--dc-accent);
+    @media (hover: hover) and (pointer: fine) {
+      a:hover {
+        color: var(--dc-accent);
+      }
+      .sub:hover {
+        color: var(--dc-text);
+      }
     }
     .mark {
       width: 28px;
@@ -79,9 +84,6 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-    }
-    .sub:hover {
-      color: var(--dc-text);
     }
 
     /* Full Quiet Wipe (initial arrival per session, or tap when already on current route) */
