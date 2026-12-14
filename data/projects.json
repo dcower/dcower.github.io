@@ -662,7 +662,7 @@
     "context": "Personal",
     "category": "retro-games",
     "date": "Aug 2006",
-    "summary": "Made during a summer in high school for the second Experimental Gameplay Competition (sponsored by RedOctane, producers of Guitar Hero), where it won 1st place. It's a 2D platformer with octopus-like player movement designed to be played on a DDR dance pad, using an XML level format and a bundled level editor.",
+    "summary": "Made during a summer in high school for the second Experimental Gameplay Competition (sponsored by RedOctane, producers of Guitar Hero), where it won 1st place and was later featured in PC Gamer UK magazine. It's a 2D platformer with octopus-like player movement designed to be played on a DDR dance pad, using an XML level format and a bundled level editor.",
     "tech": [
       "C++",
       "OpenGL",
@@ -672,6 +672,8 @@
     ],
     "image": "/img/stringtheory.jpg",
     "imageAlt": "String Theory gameplay",
+    "auxImage": "/img/stringtheory-pcgamer.jpg",
+    "auxLabel": "PC Gamer UK feature",
     "youtubeId": "gigUKRu-lVA",
     "links": [
       {
