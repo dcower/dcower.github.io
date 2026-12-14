@@ -245,7 +245,7 @@ def render_shell(
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
   {THEME_INIT_SCRIPT}
   <link rel="stylesheet" href="/css/site.css?v=3">
-  <script src="/brand/brand.js?v=5" defer></script>
+  <script src="/brand/brand.js?v=6" defer></script>
   <script type="application/ld+json">
 {ld_str}
   </script>

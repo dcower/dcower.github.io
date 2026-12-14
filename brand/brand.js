@@ -674,8 +674,15 @@
         const hairline = svgEl("line", { class: "hairline", x1: "0", y1: "16", x2: "600", y2: "16" });
         svg.appendChild(hairline);
 
+        const RIBBON_RGB = [
+          [224, 72, 61],
+          [240, 138, 43],
+          [234, 185, 60],
+          [52, 168, 134],
+          [59, 123, 224]
+        ];
         const ribbons = RIBBON_COLORS.map((color) => {
-          const p = svgEl("path", { class: "ribbon", stroke: color, opacity: "0.24" });
+          const p = svgEl("path", { class: "ribbon", stroke: color, opacity: "0.18" });
           svg.appendChild(p);
           return p;
         });
@@ -706,27 +713,35 @@
         const render = () => {
           hoverEnergy += (targetEnergy - hoverEnergy) * 0.08;
           if (!reduced) {
-            extraPhase += hoverEnergy * 0.015;
+            extraPhase += hoverEnergy * 0.012;
           }
-          // Wall-clock synced base phase so the wave stays continuous across page navigations
-          const phase = reduced ? 0 : ((Date.now() * 0.001) * 0.48 + extraPhase) % (Math.PI * 200);
+          // Very slow wall-clock drift so the divider stays calm and continuous across pages
+          const phase = reduced ? 0 : ((Date.now() * 0.001) * 0.18 + extraPhase) % (Math.PI * 200);
           const steps = Math.min(110, Math.max(64, Math.floor(width / 8)));
-          const alpha = (0.24 + hoverEnergy * 0.30).toFixed(3);
+          const alpha = (0.18 + hoverEnergy * 0.34).toFixed(3);
+          const sat = 0.28 + hoverEnergy * 0.62;
+          const isDark = detectTheme() === "dark";
+          const gray = isDark ? 124 : 142;
 
           for (let b = 0; b < 5; b++) {
             const lane = b - 2;
+            const c = RIBBON_RGB[b];
+            const cr = Math.round(gray + (c[0] - gray) * sat);
+            const cg = Math.round(gray + (c[1] - gray) * sat);
+            const cb = Math.round(gray + (c[2] - gray) * sat);
             const pts = new Array(steps + 1);
             for (let i = 0; i <= steps; i++) {
               const u = i / steps;
               const x = u * width;
               const edge = Math.sin(u * Math.PI);
               const focus = Math.exp(-Math.pow((u - hoverX) * 4.8, 2));
-              const spread = (1.35 + hoverEnergy * 2.1 * focus) * edge;
-              const wave = (1.65 + hoverEnergy * 2.8 * focus) * edge * Math.sin(u * 12 + phase);
+              const spread = (1.1 + hoverEnergy * 2.1 * focus) * edge;
+              const wave = (1.2 + hoverEnergy * 2.8 * focus) * edge * Math.sin(u * 10 + phase);
               const y = mid + wave + lane * spread;
               pts[i] = `${i === 0 ? "M" : "L"}${x.toFixed(1)},${y.toFixed(2)}`;
             }
             ribbons[b].setAttribute("d", pts.join(""));
+            ribbons[b].setAttribute("stroke", `rgb(${cr},${cg},${cb})`);
             ribbons[b].setAttribute("opacity", alpha);
           }
 
