@@ -19,7 +19,7 @@
 (function(){try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
 </script>
   <link rel="stylesheet" href="/css/site.css">
-  <script src="/brand/brand.js?v=3" defer></script>
+  <script src="/brand/brand.js?v=4" defer></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -55,6 +55,8 @@
         <h1>Projects</h1>
         <p class="page-subtitle">Selected work across computer graphics, audio, ML systems, and side projects.</p>
       </header>
+
+      <dc-wave aria-hidden="true"></dc-wave>
 
       <div class="filter-bar" role="group" aria-label="Filter projects by category">
         <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true"><span class="led" aria-hidden="true"></span>All (29)</button>

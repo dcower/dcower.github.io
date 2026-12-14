@@ -624,4 +624,163 @@
   }
 
   customElements.define("dc-brand", DcBrand);
+
+  /* ----------------------------------------------------------------------
+   * <dc-wave> — Shared 5-ribbon parallel vector wave divider (pure SVG)
+   * Synced via wall-clock phase across all dcower.com/* pages.
+   * ---------------------------------------------------------------------- */
+  if (!customElements.get("dc-wave")) {
+    const WAVE_STYLES = `
+      :host {
+        display: block;
+        width: 100%;
+        height: 44px;
+        margin: 0.15rem 0 0;
+        cursor: crosshair;
+        touch-action: pan-y;
+      }
+      svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+      .hairline {
+        stroke: var(--border, rgba(140, 136, 126, 0.26));
+        stroke-width: 1;
+      }
+      .ribbon {
+        fill: none;
+        stroke-width: 1.25;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+    `;
+
+    class DcWave extends HTMLElement {
+      connectedCallback() {
+        if (this._rendered) return;
+        this._rendered = true;
+        this._rafId = null;
+
+        const shadow = this.attachShadow({ mode: "open" });
+        const style = document.createElement("style");
+        style.textContent = WAVE_STYLES;
+
+        const svg = svgEl("svg", {
+          "aria-hidden": "true",
+          preserveAspectRatio: "none"
+        });
+        const hairline = svgEl("line", { class: "hairline", x1: "0", y1: "22", x2: "600", y2: "22" });
+        svg.appendChild(hairline);
+
+        const ribbons = RIBBON_COLORS.map((color) => {
+          const p = svgEl("path", { class: "ribbon", stroke: color, opacity: "0.56" });
+          svg.appendChild(p);
+          return p;
+        });
+
+        shadow.appendChild(style);
+        shadow.appendChild(svg);
+
+        const reduced =
+          window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        let width = 600;
+        const height = 44;
+        const mid = height / 2;
+        let hoverX = 0.5;
+        let hoverEnergy = 0;
+        let targetEnergy = 0;
+        let extraPhase = 0;
+
+        const updateSize = () => {
+          const r = this.getBoundingClientRect();
+          if (r.width > 0) {
+            width = r.width;
+            svg.setAttribute("viewBox", `0 0 ${width.toFixed(1)} ${height}`);
+            hairline.setAttribute("x2", width.toFixed(1));
+          }
+        };
+
+        const render = () => {
+          hoverEnergy += (targetEnergy - hoverEnergy) * 0.08;
+          if (!reduced) {
+            extraPhase += hoverEnergy * 0.024;
+          }
+          // Wall-clock synced base phase so the wave stays continuous across page navigations
+          const phase = reduced ? 0 : ((Date.now() * 0.001) * 0.95 + extraPhase) % (Math.PI * 200);
+          const steps = Math.min(110, Math.max(64, Math.floor(width / 8)));
+          const alpha = (0.54 + hoverEnergy * 0.36).toFixed(3);
+
+          for (let b = 0; b < 5; b++) {
+            const lane = b - 2;
+            const pts = new Array(steps + 1);
+            for (let i = 0; i <= steps; i++) {
+              const u = i / steps;
+              const x = u * width;
+              const edge = Math.sin(u * Math.PI);
+              const focus = Math.exp(-Math.pow((u - hoverX) * 4.8, 2));
+              const spread = (2.1 + hoverEnergy * 3.4 * focus) * edge;
+              const wave = (2.8 + hoverEnergy * 4.5 * focus) * edge * Math.sin(u * 14 + phase);
+              const y = mid + wave + lane * spread;
+              pts[i] = `${i === 0 ? "M" : "L"}${x.toFixed(1)},${y.toFixed(2)}`;
+            }
+            ribbons[b].setAttribute("d", pts.join(""));
+            ribbons[b].setAttribute("opacity", alpha);
+          }
+
+          if (!reduced && !document.hidden) {
+            this._rafId = requestAnimationFrame(render);
+          } else {
+            this._rafId = null;
+          }
+        };
+
+        updateSize();
+        if (typeof ResizeObserver !== "undefined") {
+          this._ro = new ResizeObserver(() => {
+            updateSize();
+            if (reduced) render();
+          });
+          this._ro.observe(this);
+        } else {
+          this._onResize = () => {
+            updateSize();
+            if (reduced) render();
+          };
+          window.addEventListener("resize", this._onResize);
+        }
+
+        this.addEventListener("pointermove", (e) => {
+          const r = this.getBoundingClientRect();
+          if (r.width > 0) {
+            hoverX = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+            targetEnergy = 1;
+          }
+        });
+        this.addEventListener("pointerleave", () => {
+          targetEnergy = 0;
+        });
+
+        this._onVisibility = () => {
+          if (!document.hidden && !reduced && !this._rafId) {
+            this._rafId = requestAnimationFrame(render);
+          }
+        };
+        document.addEventListener("visibilitychange", this._onVisibility);
+
+        render();
+      }
+
+      disconnectedCallback() {
+        if (this._rafId) cancelAnimationFrame(this._rafId);
+        if (this._ro) this._ro.disconnect();
+        if (this._onResize) window.removeEventListener("resize", this._onResize);
+        if (this._onVisibility) document.removeEventListener("visibilitychange", this._onVisibility);
+      }
+    }
+
+    customElements.define("dc-wave", DcWave);
+  }
 })();

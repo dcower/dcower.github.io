@@ -1,6 +1,6 @@
 # dcower.com Shared Brand Kit
 
-Single source of truth for the 5-band vector ribbon mark, Quiet Wipe brand animation, and favicon across all `dcower.com/*` GitHub Pages sites.
+Single source of truth for the pure-SVG tapered 5-band rainbow fan mark (`<dc-brand>`), synced 5-ribbon parallel wave divider (`<dc-wave>`), and favicon across all `dcower.com/*` GitHub Pages sites.
 
 ## Usage on any `dcower.com/*` sub-site
 
@@ -13,6 +13,11 @@ Add in `<head>`:
 Add in your header:
 ```html
 <dc-brand sub="Sub-Site Name" sub-href="./"><a href="/">Dillon Cower</a></dc-brand>
+```
+
+Add as a section divider below the hero/page header:
+```html
+<dc-wave aria-hidden="true"></dc-wave>
 ```
 
 ## Sub-sites using this kit

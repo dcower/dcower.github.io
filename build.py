@@ -245,7 +245,7 @@ def render_shell(
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
   {THEME_INIT_SCRIPT}
   <link rel="stylesheet" href="/css/site.css">
-  <script src="/brand/brand.js?v=3" defer></script>
+  <script src="/brand/brand.js?v=4" defer></script>
   <script type="application/ld+json">
 {ld_str}
   </script>
@@ -300,7 +300,7 @@ def build_home(bio: dict, projects: list[dict]) -> str:
         <img class="hero-photo" src="{esc(bio['photo'])}" alt="{esc(bio['name'])}">
       </section>
 
-      <canvas id="signal-divider" class="signal-divider" aria-hidden="true"></canvas>
+      <dc-wave aria-hidden="true"></dc-wave>
 
       <section class="section" aria-labelledby="selected-work">
         <div class="section-header">
@@ -451,6 +451,8 @@ def build_experience(bio: dict, exp: dict) -> str:
         <p class="page-subtitle">Roles across ML data infrastructure, AR/VR media, compiler optimization, and graphics research.</p>
       </header>
 
+      <dc-wave aria-hidden="true"></dc-wave>
+
       <section class="role-list" aria-label="Work experience">{roles_html}
       </section>
 
@@ -500,6 +502,8 @@ def build_projects(bio: dict, projects: list[dict]) -> str:
         <h1>Projects</h1>
         <p class="page-subtitle">Selected work across computer graphics, audio, ML systems, and side projects.</p>
       </header>
+
+      <dc-wave aria-hidden="true"></dc-wave>
 
       <div class="filter-bar" role="group" aria-label="Filter projects by category">
         <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true"><span class="led" aria-hidden="true"></span>All ({len(visible_projects)})</button>

@@ -218,14 +218,16 @@ main {
   padding-bottom: 1.75rem;
 }
 
-/* Subtle Interactive 5-Ribbon Vector Divider on Home */
-.signal-divider {
+/* Shared 5-Ribbon Vector Divider (<dc-wave> from /brand/brand.js) */
+dc-wave {
+  display: block;
   width: 100%;
   height: 44px;
-  display: block;
   margin: 0.15rem 0 0;
-  cursor: crosshair;
-  touch-action: pan-y;
+}
+
+.page-header + dc-wave {
+  margin: 0.15rem 0 1.75rem;
 }
 
 .hero h1 {
@@ -320,9 +322,8 @@ main {
 }
 
 .page-header {
-  padding-bottom: 1.75rem;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  margin-bottom: 0;
 }
 
 .page-header h1 {
