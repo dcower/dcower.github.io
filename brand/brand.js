@@ -649,9 +649,16 @@
         stroke: var(--border, rgba(140, 136, 126, 0.26));
         stroke-width: 1;
       }
+      .ribbon-feather {
+        fill: none;
+        stroke-width: 2.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        shape-rendering: geometricPrecision;
+      }
       .ribbon {
         fill: none;
-        stroke-width: 1.15;
+        stroke-width: 1.25;
         stroke-linecap: round;
         stroke-linejoin: round;
         shape-rendering: geometricPrecision;
@@ -681,8 +688,13 @@
           [52, 168, 134],
           [59, 123, 224]
         ];
+        const feathers = RIBBON_COLORS.map((color) => {
+          const p = svgEl("path", { class: "ribbon-feather", stroke: color, opacity: "0.05" });
+          svg.appendChild(p);
+          return p;
+        });
         const ribbons = RIBBON_COLORS.map((color) => {
-          const p = svgEl("path", { class: "ribbon", stroke: color, opacity: "0.18" });
+          const p = svgEl("path", { class: "ribbon", stroke: color, opacity: "0.14" });
           svg.appendChild(p);
           return p;
         });
@@ -697,6 +709,7 @@
         const height = 32;
         const mid = height / 2;
         let hoverX = 0.5;
+        let smoothHoverX = 0.5;
         let hoverEnergy = 0;
         let targetEnergy = 0;
         let extraPhase = 0;
@@ -712,13 +725,16 @@
 
         const render = () => {
           hoverEnergy += (targetEnergy - hoverEnergy) * 0.08;
+          smoothHoverX += (hoverX - smoothHoverX) * 0.14;
           if (!reduced) {
             extraPhase += hoverEnergy * 0.012;
           }
           // Very slow wall-clock drift so the divider stays calm and continuous across pages
           const phase = reduced ? 0 : ((Date.now() * 0.001) * 0.18 + extraPhase) % (Math.PI * 200);
           const steps = Math.min(140, Math.max(84, Math.floor(width / 6)));
-          const alpha = (0.17 + hoverEnergy * 0.34).toFixed(3);
+          const baseAlpha = 0.16 + hoverEnergy * 0.34;
+          const coreAlpha = (baseAlpha * 0.78).toFixed(3);
+          const featherAlpha = (baseAlpha * 0.26).toFixed(3);
           const sat = 0.28 + hoverEnergy * 0.62;
           const isDark = detectTheme() === "dark";
           const gray = isDark ? 124 : 142;
@@ -729,13 +745,14 @@
             const cr = Math.round(gray + (c[0] - gray) * sat);
             const cg = Math.round(gray + (c[1] - gray) * sat);
             const cb = Math.round(gray + (c[2] - gray) * sat);
+            const strokeCol = `rgb(${cr},${cg},${cb})`;
             const xs = new Array(steps + 1);
             const ys = new Array(steps + 1);
             for (let i = 0; i <= steps; i++) {
               const u = i / steps;
               const edge = Math.sin(u * Math.PI);
-              const focus = Math.exp(-Math.pow((u - hoverX) * 4.8, 2));
-              const spread = (1.1 + hoverEnergy * 2.1 * focus) * edge;
+              const focus = Math.exp(-Math.pow((u - smoothHoverX) * 4.6, 2));
+              const spread = (1.45 + hoverEnergy * 2.1 * focus) * edge;
               const wave = (1.2 + hoverEnergy * 2.8 * focus) * edge * Math.sin(u * 10 + phase);
               xs[i] = u * width;
               ys[i] = mid + wave + lane * spread;
@@ -748,9 +765,12 @@
               d += ` Q${xs[i].toFixed(2)},${ys[i].toFixed(2)} ${mx},${my}`;
             }
             d += ` L${xs[steps].toFixed(2)},${ys[steps].toFixed(2)}`;
+            feathers[b].setAttribute("d", d);
+            feathers[b].setAttribute("stroke", strokeCol);
+            feathers[b].setAttribute("opacity", featherAlpha);
             ribbons[b].setAttribute("d", d);
-            ribbons[b].setAttribute("stroke", `rgb(${cr},${cg},${cb})`);
-            ribbons[b].setAttribute("opacity", alpha);
+            ribbons[b].setAttribute("stroke", strokeCol);
+            ribbons[b].setAttribute("opacity", coreAlpha);
           }
 
           if (!reduced && !document.hidden) {
